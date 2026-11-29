@@ -106,6 +106,8 @@
     .brand-section.kern .brand-tag .mini { background: var(--orange); box-shadow: 0 0 12px var(--orange); }
     .brand-section.prompts .section-kicker { color: var(--gold); }
     .brand-section.prompts .brand-tag .mini { background: var(--gold); box-shadow: 0 0 12px var(--gold); }
+    .brand-section.sila .section-kicker { color: #6373ff; }
+    .brand-section.sila .brand-tag .mini { background: #6373ff; box-shadow: 0 0 12px #6373ff; }
     .cards { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 17px; margin-bottom: 35px; }
     .page-card {
       --accent: var(--cyan); position: relative; min-height: 230px; display: flex; flex-direction: column; overflow: hidden;
@@ -115,6 +117,7 @@
     }
     .page-card.kern { --accent: var(--orange); }
     .page-card.prompts { --accent: var(--gold); }
+    .page-card.sila { --accent: #6373ff; }
     .page-card::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 4px; background: var(--accent); box-shadow: 0 0 22px var(--accent); }
     .page-card::after { content: ""; position: absolute; width: 200px; height: 200px; top: -120px; right: -90px; border: 1px solid color-mix(in srgb, var(--accent), transparent 72%); border-radius: 50%; box-shadow: 0 0 0 22px color-mix(in srgb, var(--accent), transparent 95%), 0 0 0 48px color-mix(in srgb, var(--accent), transparent 97%); transition: transform .5s ease; pointer-events: none; }
     .page-card:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--accent), transparent 46%); box-shadow: 0 24px 58px rgba(0,0,0,.32), 0 0 28px color-mix(in srgb, var(--accent), transparent 92%); }
@@ -176,7 +179,7 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow"><span class="live-dot"></span> Workspace directory · Main hub</p>
-          <h1 id="hero-title">One studio.<span>Six destinations.</span></h1>
+          <h1 id="hero-title">One studio.<span>Seven destinations.</span></h1>
           <div class="hero-rule"></div>
           <p class="hero-description">Your creative workspaces, organized in one place. Jump straight into ideas, master prompts, and production resources with a single click.</p>
           <div class="hero-meta">
@@ -184,7 +187,7 @@
             <span class="meta-pill">KERNFILES</span>
             <span class="meta-pill">SIKE CINEMA</span>
             <span class="meta-pill">SIKE PROMPTS</span>
-            <span class="meta-pill">6 Live Pages</span>
+            <span class="meta-pill">7 Live Pages</span>
           </div>
         </div>
         <div class="hero-art" aria-hidden="true">
@@ -300,12 +303,35 @@
           </article>
         </div>
       </section>
+
+      <div class="divider-glow" aria-hidden="true"></div>
+
+      <section class="brand-section sila" aria-labelledby="sila-title">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">05 / SILA CINEMA</p>
+            <h2 id="sila-title">SILA CINEMA</h2>
+            <p class="section-sub">A separate ten-film ideas and master production vault by SILA PRODUCTIONS.</p>
+          </div>
+          <span class="brand-tag"><span class="mini"></span> Explore SILA CINEMA</span>
+        </div>
+        <div class="cards">
+          <article class="page-card sila">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 9h24v18H4zM4 9l5-5h5l-5 5m9 0 5-5h5l-5 5M4 15h24"/><path d="m13 18 7 3.5-7 3.5z"/></svg></div>
+              <div><p class="card-label">Ideas &amp; production vault</p><h3>SILA CINEMA Ideas</h3></div>
+            </div>
+            <p class="card-copy">Explore all ten film concepts, the locked release strategy, multilingual titles, character DNA, controlled visual zones, story acts, chapters, thumbnail briefs, pinned comments, and vidIQ MAX intelligence.</p>
+            <div class="card-footer"><span class="card-status">10 films · Production tracker · Export tools</span><a class="open-btn" href="https://kane-hub-dev.github.io/simulating-what-if-ideas/sila-cinema/" target="_blank" rel="noopener">Open page <span class="arrow">↗</span></a></div>
+          </article>
+        </div>
+      </section>
     </main>
 
     <footer>
       <span class="footer-mark">SIKE STUDIO</span>
       <span>SIMULATING → KERNFILES → SIKE</span>
-      <span>One hub · Six destinations</span>
+      <span>One hub · Seven destinations</span>
     </footer>
   </div>
 </body>
