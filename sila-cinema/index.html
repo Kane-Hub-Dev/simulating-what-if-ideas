@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b1c">
+  <meta name="description" content="SILA CINEMA by SILA PRODUCTIONS — a complete ten-film production vault with bilingual story intelligence, release planning, visual DNA, thumbnail briefs and vidIQ MAX research.">
+  <meta property="og:title" content="SILA CINEMA — The Production Vault">
+  <meta property="og:description" content="Ten cinematic worlds. One production command center.">
+  <meta property="og:type" content="website">
+  <title>SILA CINEMA — Ideas & Master Production Vault</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070a18;
+      --bg-deep: #050713;
+      --panel: #0d1429;
+      --panel-2: #111b35;
+      --panel-3: #16213e;
+      --line: rgba(164, 179, 229, .14);
+      --line-strong: rgba(112, 127, 255, .38);
+      --text: #f7f8ff;
+      --muted: #a1acc8;
+      --soft: #7481a4;
+      --blue: #302bff;
+      --blue-2: #514bff;
+      --blue-glow: rgba(48, 43, 255, .25);
+      --cyan: #61e5ff;
+      --gold: #ffd16b;
+      --green: #4ee0b0;
+      --red: #ff7889;
+      --radius: 22px;
+      --shadow: 0 22px 70px rgba(0,0,0,.38);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 116px; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(48,43,255,.22), transparent 35rem),
+        radial-gradient(ellipse at 93% 12%, rgba(97,229,255,.075), transparent 30rem),
+        radial-gradient(ellipse at 52% 100%, rgba(48,43,255,.10), transparent 40rem),
+        linear-gradient(180deg, #080b1b 0%, #070a18 52%, #050713 100%);
+      font: 14px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .13;
+      background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, #000 0%, transparent 88%);
+    }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .shell { width: min(1320px, calc(100% - 44px)); margin: 0 auto; }
+    .topbar-wrap {
+      position: sticky; top: 0; z-index: 100;
+      border-bottom: 1px solid rgba(164,179,229,.13);
+      background: rgba(7,10,24,.82);
+      backdrop-filter: blur(22px);
+    }
+    .topbar {
+      min-height: 86px; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .brand-logo {
+      width: 58px; height: 58px; flex: none; object-fit: cover; display: block;
+      border-radius: 17px; box-shadow: 0 0 0 1px rgba(255,255,255,.16), 0 9px 30px rgba(45,40,255,.24);
+      background: #211aff;
+    }
+    .brand-name { font-size: 19px; line-height: 1.05; font-weight: 950; letter-spacing: .10em; }
+    .brand-by { margin-top: 6px; color: var(--muted); font-size: 9px; font-weight: 850; letter-spacing: .22em; text-transform: uppercase; }
+    .topbar-right { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 9px; }
+    .top-chip {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px;
+      border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.035);
+      color: #dbe2fb; font-size: 10px; font-weight: 850; letter-spacing: .08em; text-transform: uppercase;
+    }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px rgba(78,224,176,.75); }
+    .hero { padding: 62px 0 30px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(300px,.75fr); align-items: stretch; gap: 24px; }
+    .hero-copy {
+      position: relative; overflow: hidden; min-height: 390px; display: flex; flex-direction: column; justify-content: center;
+      padding: clamp(28px,5vw,58px); border: 1px solid rgba(112,127,255,.20); border-radius: 30px;
+      background: linear-gradient(135deg, rgba(20,25,64,.94), rgba(11,17,39,.94) 58%, rgba(10,15,31,.96));
+      box-shadow: var(--shadow);
+    }
+    .hero-copy::before {
+      content: ""; position: absolute; width: 440px; height: 440px; right: -145px; top: -190px; border-radius: 50%;
+      border: 1px solid rgba(97,229,255,.15); box-shadow: 0 0 0 28px rgba(97,229,255,.025), 0 0 0 65px rgba(97,229,255,.02), 0 0 90px rgba(48,43,255,.18);
+      pointer-events: none;
+    }
+    .hero-copy::after {
+      content: ""; position: absolute; inset: auto -5% -44% 30%; height: 240px; transform: rotate(-13deg);
+      background: linear-gradient(90deg, transparent, rgba(48,43,255,.14), transparent); filter: blur(12px); pointer-events: none;
+    }
+    .eyebrow {
+      position: relative; z-index: 1; margin: 0 0 18px; display: flex; align-items: center; gap: 10px;
+      color: var(--cyan); font-size: 10px; font-weight: 950; letter-spacing: .24em; text-transform: uppercase;
+    }
+    .eyebrow-mark { width: 26px; height: 2px; border-radius: 5px; background: var(--cyan); box-shadow: 0 0 14px var(--cyan); }
+    h1 {
+      position: relative; z-index: 1; max-width: 790px; margin: 0;
+      font-size: clamp(3.2rem, 7.3vw, 6.6rem); line-height: .91; letter-spacing: -.075em; font-weight: 1000;
+    }
+    h1 span {
+      display: block; color: transparent; background: linear-gradient(96deg, #fff 0%, #d9dcff 22%, #8f8aff 53%, #56dfff 100%);
+      background-clip: text; -webkit-background-clip: text;
+    }
+    .hero-description { position: relative; z-index: 1; max-width: 640px; margin: 23px 0 0; color: #b7c2e1; font-size: 14px; line-height: 1.8; }
+    .hero-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 42px;
+      padding: 10px 15px; border: 1px solid var(--line); border-radius: 12px;
+      background: rgba(255,255,255,.045); color: #eef0ff; font-size: 11px; font-weight: 900; letter-spacing: .04em;
+      cursor: pointer; transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: rgba(97,229,255,.5); background: rgba(97,229,255,.08); }
+    .btn-primary {
+      color: #fff; border-color: rgba(125,119,255,.85);
+      background: linear-gradient(115deg, #3933ff, #514bff 60%, #286dff);
+      box-shadow: 0 10px 28px rgba(48,43,255,.25);
+    }
+    .btn-primary:hover { background: linear-gradient(115deg, #514bff, #5b75ff); box-shadow: 0 12px 32px rgba(48,43,255,.35); }
+    .hero-feature {
+      position: relative; overflow: hidden; min-height: 390px; display: flex; flex-direction: column; justify-content: space-between;
+      padding: 26px; border: 1px solid rgba(97,229,255,.18); border-radius: 30px;
+      background:
+        radial-gradient(circle at 92% 4%, rgba(97,229,255,.15), transparent 15rem),
+        linear-gradient(155deg, rgba(17,30,56,.96), rgba(9,15,31,.98));
+      box-shadow: var(--shadow);
+    }
+    .hero-feature::after {
+      content: "05"; position: absolute; right: -14px; bottom: -55px; color: rgba(255,255,255,.035);
+      font-size: 250px; font-weight: 1000; line-height: 1; letter-spacing: -.12em; pointer-events: none;
+    }
+    .feature-top, .feature-bottom { position: relative; z-index: 1; }
+    .feature-label { color: var(--cyan); font-size: 9px; font-weight: 950; letter-spacing: .22em; text-transform: uppercase; }
+    .feature-id { margin-top: 17px; color: #8794bd; font-size: 10px; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; }
+    .feature-name { margin: 6px 0 0; font-size: clamp(1.6rem,3vw,2.35rem); font-weight: 950; line-height: 1.02; letter-spacing: -.055em; }
+    .feature-copy { margin: 13px 0 0; color: #aab8d7; font-size: 12px; line-height: 1.7; }
+    .feature-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+    .feature-stat { padding: 13px; border: 1px solid rgba(255,255,255,.10); border-radius: 14px; background: rgba(255,255,255,.035); }
+    .feature-stat b { display: block; color: #fff; font-size: 22px; font-weight: 950; line-height: 1; }
+    .feature-stat span { display: block; margin-top: 7px; color: #96a4c9; font-size: 9px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+    .channel-strip {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; margin: 15px 0 0;
+      padding: 13px 16px; border: 1px solid rgba(164,179,229,.12); border-radius: 14px;
+      background: rgba(7,12,28,.62); color: #8895b9; font-size: 8px; font-weight: 850; letter-spacing: .11em;
+    }
+    .channel-strip-label { color: var(--cyan); letter-spacing: .17em; }
+    .channel-strip b { color: #e1e7ff; font-weight: 900; letter-spacing: .02em; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; margin: 18px 0 0; }
+    .stat-card { padding: 17px 18px; border: 1px solid var(--line); border-radius: 17px; background: linear-gradient(145deg, rgba(17,26,51,.9), rgba(10,15,31,.9)); }
+    .stat-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 9px; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; }
+    .stat-symbol { color: var(--cyan); font-size: 15px; }
+    .stat-value { margin-top: 8px; font-size: 27px; font-weight: 950; letter-spacing: -.055em; }
+    .stat-note { margin-top: 3px; color: var(--soft); font-size: 10px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin: 48px 0 16px; }
+    .section-kicker { margin: 0 0 6px; color: var(--cyan); font-size: 9px; font-weight: 950; letter-spacing: .23em; text-transform: uppercase; }
+    .section-heading h2 { margin: 0; font-size: clamp(1.5rem,3.2vw,2.25rem); line-height: 1; letter-spacing: -.055em; }
+    .section-sub { margin: 8px 0 0; color: var(--muted); font-size: 11px; }
+    .sequence-shell {
+      padding: 18px 20px 20px; border: 1px solid var(--line); border-radius: 20px;
+      background: linear-gradient(120deg, rgba(19,27,55,.90), rgba(9,15,32,.92)); box-shadow: 0 14px 42px rgba(0,0,0,.20);
+    }
+    .sequence-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .sequence-title { color: #dce3ff; font-size: 11px; font-weight: 950; letter-spacing: .13em; text-transform: uppercase; }
+    .sequence-caption { color: var(--soft); font-size: 10px; }
+    .sequence-rail { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+    .seq-btn {
+      min-width: 68px; padding: 9px 11px; border: 1px solid rgba(97,229,255,.22); border-radius: 11px;
+      background: rgba(48,43,255,.10); color: #e7eaff; cursor: pointer; text-align: left; transition: .2s ease;
+    }
+    .seq-btn:hover { transform: translateY(-2px); border-color: var(--cyan); background: rgba(48,43,255,.22); }
+    .seq-btn b { display: block; color: var(--cyan); font-size: 13px; line-height: 1.2; }
+    .seq-btn span { display: block; margin-top: 3px; color: #aab6d6; font-size: 8px; font-weight: 850; letter-spacing: .08em; }
+    .seq-arrow { color: #5e6a8f; font-size: 13px; }
+    .workspace { padding: 5px 0 80px; }
+    .workspace-toolbar {
+      position: sticky; top: 86px; z-index: 50; display: grid; grid-template-columns: auto minmax(200px,1fr) auto;
+      align-items: center; gap: 12px; margin: 30px 0 18px; padding: 12px;
+      border: 1px solid var(--line); border-radius: 18px; background: rgba(9,14,29,.91); backdrop-filter: blur(18px);
+      box-shadow: 0 12px 36px rgba(0,0,0,.22);
+    }
+    .tab-buttons, .filter-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab-btn, .filter-btn {
+      min-height: 38px; padding: 8px 12px; border: 1px solid transparent; border-radius: 11px;
+      background: transparent; color: #9da9c9; font-size: 10px; font-weight: 900; cursor: pointer; transition: .2s;
+    }
+    .tab-btn:hover, .filter-btn:hover { color: #fff; background: rgba(255,255,255,.05); }
+    .tab-btn.active, .filter-btn.active {
+      color: #fff; border-color: rgba(105,99,255,.56);
+      background: linear-gradient(120deg, rgba(48,43,255,.26), rgba(48,43,255,.10));
+      box-shadow: inset 0 0 0 1px rgba(48,43,255,.12);
+    }
+    .search-wrap { position: relative; min-width: 0; }
+    .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: #8794bd; font-size: 16px; pointer-events: none; }
+    .search-input {
+      display: block; width: 100%; min-width: 0; height: 40px; padding: 0 14px 0 38px;
+      border: 1px solid rgba(164,179,229,.16); border-radius: 11px; outline: none;
+      background: rgba(255,255,255,.035); color: #fff; font-size: 11px;
+    }
+    .search-input:focus { border-color: rgba(97,229,255,.56); box-shadow: 0 0 0 3px rgba(97,229,255,.08); }
+    .toolbar-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 7px; }
+    .small-btn {
+      min-height: 38px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 10px;
+      background: rgba(255,255,255,.04); color: #dce5ff; font-size: 9px; font-weight: 900; cursor: pointer;
+    }
+    .small-btn:hover { border-color: rgba(97,229,255,.5); color: #fff; }
+    .vault-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin: 0 0 14px; }
+    .vault-count { color: #dce4ff; font-size: 11px; font-weight: 900; letter-spacing: .10em; text-transform: uppercase; }
+    .vault-hint { color: var(--soft); font-size: 10px; }
+    .film-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .film-card {
+      position: relative; overflow: hidden; border: 1px solid rgba(164,179,229,.14); border-radius: 22px;
+      background: linear-gradient(145deg, rgba(15,23,46,.97), rgba(9,14,29,.98));
+      box-shadow: 0 14px 42px rgba(0,0,0,.22); transition: border-color .2s, box-shadow .2s, transform .2s;
+    }
+    .film-card:hover { border-color: rgba(112,127,255,.38); box-shadow: 0 18px 54px rgba(0,0,0,.30), 0 0 30px rgba(48,43,255,.06); }
+    .film-card.completed { border-color: rgba(78,224,176,.46); }
+    .film-card.completed::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--green); box-shadow: 0 0 16px rgba(78,224,176,.45); }
+    .film-card-main { display: grid; grid-template-columns: 96px minmax(0,1fr) auto; align-items: center; gap: 20px; padding: 21px; }
+    .film-number {
+      min-height: 104px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      border: 1px solid rgba(112,127,255,.25); border-radius: 17px;
+      background: radial-gradient(circle at 50% 15%, rgba(81,75,255,.24), transparent 72%), #0a1024;
+    }
+    .film-number strong { color: #f8f8ff; font-size: 34px; font-weight: 1000; line-height: 1; letter-spacing: -.08em; }
+    .film-number span { color: var(--cyan); font-size: 8px; font-weight: 950; letter-spacing: .18em; text-transform: uppercase; }
+    .film-overview { min-width: 0; }
+    .film-badges { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px; border: 1px solid var(--line);
+      border-radius: 8px; background: rgba(255,255,255,.035); color: #d9e0f9; font-size: 8px; font-weight: 950;
+      letter-spacing: .10em; text-transform: uppercase;
+    }
+    .badge-release { color: var(--cyan); border-color: rgba(97,229,255,.22); background: rgba(97,229,255,.05); }
+    .badge-score { color: var(--green); border-color: rgba(78,224,176,.23); background: rgba(78,224,176,.055); }
+    .badge-runtime { color: var(--gold); }
+    .badge-done { color: var(--green); border-color: rgba(78,224,176,.30); }
+    .film-title { margin: 10px 0 0; font-size: clamp(1.18rem,2.4vw,1.72rem); font-weight: 950; line-height: 1.08; letter-spacing: -.045em; }
+    .film-code { margin: 5px 0 0; color: #8996bc; font-size: 9px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    .film-excerpt { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 10px 0 0; color: #aab6d3; font-size: 11px; line-height: 1.65; }
+    .film-outlier { margin-top: 9px; color: #9ea9ca; font-size: 9px; line-height: 1.5; }
+    .film-outlier b { color: var(--gold); font-weight: 850; }
+    .film-actions { display: flex; flex-direction: column; align-items: stretch; gap: 8px; min-width: 156px; }
+    .action-btn {
+      min-height: 39px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 11px;
+      background: rgba(255,255,255,.045); color: #e8ecff; font-size: 9px; font-weight: 950; letter-spacing: .04em;
+      cursor: pointer; transition: .2s;
+    }
+    .action-btn:hover { border-color: var(--cyan); background: rgba(97,229,255,.07); }
+    .action-btn.open { border-color: rgba(112,127,255,.45); background: rgba(48,43,255,.13); }
+    .action-btn.done { border-color: rgba(78,224,176,.42); color: var(--green); background: rgba(78,224,176,.075); }
+    .film-details { padding: 0 21px 22px; }
+    .film-details[hidden] { display: none; }
+    .details-rule { height: 1px; margin: 0 0 21px; background: linear-gradient(90deg, rgba(112,127,255,.35), rgba(164,179,229,.07), transparent); }
+    .detail-section {
+      margin-top: 14px; padding: 18px; border: 1px solid rgba(164,179,229,.12); border-radius: 17px;
+      background: rgba(5,10,24,.50);
+    }
+    .detail-title { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 13px; }
+    .detail-title h4 { margin: 0; color: #e8ecff; font-size: 10px; font-weight: 950; letter-spacing: .14em; text-transform: uppercase; }
+    .copy-btn {
+      min-height: 29px; padding: 5px 9px; border: 1px solid rgba(97,229,255,.22); border-radius: 8px;
+      background: rgba(97,229,255,.055); color: #a6edff; font-size: 8px; font-weight: 900; cursor: pointer;
+    }
+    .copy-btn:hover { color: #fff; border-color: var(--cyan); background: rgba(97,229,255,.12); }
+    .title-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+    .title-item, .content-item {
+      min-width: 0; padding: 13px; border: 1px solid rgba(164,179,229,.11); border-radius: 12px; background: rgba(255,255,255,.025);
+    }
+    .item-label { display: block; margin-bottom: 8px; color: var(--cyan); font-size: 8px; font-weight: 950; letter-spacing: .12em; text-transform: uppercase; }
+    .title-copy { color: #f0f2ff; font-size: 11px; font-weight: 800; line-height: 1.65; overflow-wrap: anywhere; }
+    .char-count { display: block; margin-top: 7px; color: #7784a9; font-size: 8px; font-weight: 850; }
+    .copy-row { display: flex; justify-content: flex-end; margin-top: 10px; }
+    .two-col { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; }
+    .item-stack { display: grid; gap: 8px; }
+    .content-item strong { display: block; margin-bottom: 5px; color: #a8eeff; font-size: 10px; font-weight: 950; }
+    .content-item p { margin: 0; color: #b8c2df; font-size: 10px; line-height: 1.72; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .less-talk { border-color: rgba(255,209,107,.28); background: rgba(255,209,107,.04); }
+    .less-talk strong { color: var(--gold); }
+    .acts-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+    .act-card { padding: 14px; border: 1px solid rgba(164,179,229,.12); border-radius: 12px; background: rgba(255,255,255,.025); }
+    .act-card:last-child { border-color: rgba(97,229,255,.24); background: rgba(97,229,255,.035); }
+    .act-head { margin: 0 0 8px; color: var(--cyan); font-size: 9px; font-weight: 950; letter-spacing: .13em; text-transform: uppercase; }
+    .act-card p { margin: 0; color: #bbc5e0; font-size: 10px; line-height: 1.75; }
+    .synopsis-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+    .chapter-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
+    .chapter-row { padding: 9px 11px; border: 1px solid rgba(164,179,229,.10); border-radius: 10px; background: rgba(255,255,255,.022); color: #c6d0eb; font-size: 9px; line-height: 1.55; }
+    .thumb-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; }
+    .thumb-card { min-width: 0; padding: 13px; border: 1px solid rgba(112,127,255,.19); border-radius: 12px; background: linear-gradient(145deg, rgba(48,43,255,.08), rgba(255,255,255,.02)); }
+    .thumb-card b { display: block; margin-bottom: 7px; color: var(--cyan); font-size: 9px; font-weight: 950; letter-spacing: .12em; }
+    .thumb-card p { margin: 0; color: #bdc7e2; font-size: 10px; line-height: 1.7; }
+    .pin-box { padding: 14px; border: 1px solid rgba(78,224,176,.22); border-radius: 13px; background: rgba(78,224,176,.035); }
+    .pin-box p { margin: 0; color: #c8d6db; white-space: pre-wrap; font-size: 10px; line-height: 1.75; }
+    .tag-box { padding: 13px; border: 1px solid rgba(97,229,255,.2); border-radius: 12px; background: rgba(97,229,255,.035); color: #bceeff; font: 10px/1.8 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+    .description-box { max-height: 320px; overflow: auto; margin: 0; padding: 14px; border: 1px solid rgba(164,179,229,.12); border-radius: 12px; background: #060b19; color: #c4cfe9; font: 10px/1.75 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .matrix-view[hidden], .vault-view[hidden] { display: none; }
+    .matrix-intro {
+      margin: 24px 0 15px; padding: 18px 20px; border: 1px solid rgba(112,127,255,.22); border-radius: 17px;
+      background: linear-gradient(110deg, rgba(48,43,255,.11), rgba(97,229,255,.035));
+    }
+    .matrix-intro strong { color: #e8eaff; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    .matrix-intro p { margin: 6px 0 0; color: var(--muted); font-size: 10px; }
+    .matrix-view .section-box {
+      margin: 14px 0; padding: 19px; border: 1px solid var(--line); border-radius: 18px;
+      background: linear-gradient(145deg, rgba(15,23,46,.97), rgba(9,14,29,.98)); box-shadow: 0 14px 42px rgba(0,0,0,.20);
+      overflow-x: auto; overflow-y: hidden;
+    }
+    .matrix-view .section-title {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid rgba(164,179,229,.12);
+      color: #e6eaff; font-size: 10px; font-weight: 950; letter-spacing: .14em; text-transform: uppercase;
+    }
+    .matrix-view table { display: table; width: 100%; border-collapse: collapse; font-size: 10px; }
+    .matrix-view th { padding: 12px; background: rgba(48,43,255,.12); color: var(--cyan); text-align: left; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+    .matrix-view td { padding: 11px 12px; border-bottom: 1px solid rgba(164,179,229,.09); color: #bcc7e2; vertical-align: top; }
+    .matrix-view tr:last-child td { border-bottom: 0; }
+    .matrix-view td strong { color: #f0f2ff; }
+    .matrix-view table { min-width: 680px; }
+    .table-scroll { overflow-x: auto; border-radius: 10px; }
+    .empty-state { padding: 46px 20px; border: 1px dashed rgba(164,179,229,.20); border-radius: 18px; color: var(--muted); text-align: center; }
+    .empty-state strong { display: block; color: #fff; font-size: 16px; margin-bottom: 6px; }
+    .footer {
+      padding: 27px 0 40px; border-top: 1px solid var(--line); color: #7f8bad;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 9px; font-weight: 850; letter-spacing: .13em; text-transform: uppercase;
+    }
+    .footer-brand { color: #e8eaff; }
+    .toast {
+      position: fixed; right: 22px; bottom: 22px; z-index: 300; max-width: min(420px,calc(100% - 44px));
+      padding: 13px 17px; border: 1px solid rgba(97,229,255,.35); border-radius: 13px;
+      background: rgba(12,23,44,.96); color: #eafaff; font-size: 11px; font-weight: 900;
+      box-shadow: 0 16px 45px rgba(0,0,0,.42); opacity: 0; transform: translateY(10px); pointer-events: none; transition: .22s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .progress-track { width: 100%; height: 5px; margin-top: 10px; border-radius: 99px; overflow: hidden; background: rgba(255,255,255,.09); }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg,var(--blue-2),var(--cyan)); transition: width .25s ease; }
+    .mobile-only { display: none; }
+    @media (max-width: 1050px) {
+      .workspace-toolbar { grid-template-columns: 1fr 1.2fr; }
+      .toolbar-actions { grid-column: 1 / -1; justify-content: flex-start; }
+      .film-card-main { grid-template-columns: 82px minmax(0,1fr) auto; gap: 14px; }
+      .film-number { min-height: 92px; }
+    }
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 28px, 620px); }
+      .topbar { min-height: 75px; }
+      .brand-logo { width: 49px; height: 49px; border-radius: 14px; }
+      .brand-name { font-size: 15px; }
+      .brand-by { font-size: 8px; letter-spacing: .15em; }
+      .topbar-right .top-chip:nth-child(2) { display: none; }
+      .hero { padding: 28px 0 16px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 13px; }
+      .hero-copy { min-height: 350px; padding: 28px 23px; border-radius: 23px; }
+      h1 { font-size: clamp(3.1rem,13vw,5.1rem); }
+      .hero-description { font-size: 12px; }
+      .hero-feature { min-height: 280px; border-radius: 23px; padding: 21px; }
+      .hero-feature::after { font-size: 190px; }
+      .stats-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }\n      .channel-strip { gap: 8px 12px; font-size: 7px; }
+      .stat-card { padding: 13px; }
+      .stat-value { font-size: 23px; }
+      .section-heading { margin-top: 34px; }
+      .sequence-shell { padding: 15px; }
+      .sequence-rail { gap: 6px; }
+      .seq-btn { min-width: 58px; padding: 8px; }
+      .workspace-toolbar { position: static; grid-template-columns: 1fr; gap: 9px; padding: 10px; margin-top: 22px; }
+      .tab-buttons { display: grid; grid-template-columns: 1fr 1fr; }
+      .tab-btn { padding: 8px 6px; font-size: 9px; }
+      .toolbar-actions { grid-column: auto; }
+      .small-btn { flex: 1; }
+      .film-card-main { grid-template-columns: 64px minmax(0,1fr); gap: 12px; padding: 14px; }
+      .film-number { min-height: 76px; border-radius: 13px; }
+      .film-number strong { font-size: 27px; }
+      .film-actions { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; min-width: 0; }
+      .film-title { font-size: 1.18rem; }
+      .film-details { padding: 0 13px 14px; }
+      .detail-section { padding: 13px; }
+      .title-grid, .two-col, .synopsis-grid, .thumb-grid { grid-template-columns: 1fr; }
+      .acts-grid { grid-template-columns: 1fr; }
+      .chapter-list { grid-template-columns: 1fr; }
+      .matrix-view .section-box { padding: 13px; }
+      .footer { font-size: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar-wrap">
+    <div class="shell topbar">
+      <a class="brand" href="#top" aria-label="SILA CINEMA home">
+        <img class="brand-logo" src="data:image/webp;base64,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" alt="SILA Productions S logo">
+        <span>
+          <span class="brand-name">SILA CINEMA</span>
+          <span class="brand-by">IDEAS & PRODUCTION VAULT · BY SILA PRODUCTIONS</span>
+        </span>
+      </a>
+      <div class="topbar-right">
+        <span class="top-chip"><span class="live-dot"></span> Production vault</span>
+        <span class="top-chip">VIDIQ MAX · MASTER RELEASE PLAN</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="top" class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-mark"></span> THE SILA CINEMA UNIVERSE</p>
+          <h1 id="hero-title">Stories built to <span>survive.</span></h1>
+          <p class="hero-description">
+            Ten cinematic worlds. One production command center. Explore the locked release sequence,
+            bilingual titles, character visual DNA, controlled environments, story arcs, YouTube packages,
+            thumbnail briefs and vidIQ MAX intelligence — all in one place.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="button" data-scroll="#release-plan">Explore release plan <span aria-hidden="true">↘</span></button>
+            <button class="btn" type="button" data-tab-switch="matrix">Open vidIQ intelligence <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+        <aside class="hero-feature" aria-label="First scheduled release">
+          <div class="feature-top">
+            <div class="feature-label">FIRST IN THE RELEASE SEQUENCE</div>
+            <div class="feature-id">RELEASE 01 · FILM 05 · UMUBUMBE UTAZWI</div>
+            <h2 class="feature-name">She Saved a Baby Alien —<br>Then Its 50-Foot Mother Found Her.</h2>
+            <p class="feature-copy">The opening release selected in the supplied vidIQ MAX strategy, matched to the 336x RAKU-2 outlier reference.</p>
+          </div>
+          <div class="feature-bottom">
+            <div class="feature-stats">
+              <div class="feature-stat"><b>93 / 97</b><span>RW / EN score</span></div>
+              <div class="feature-stat"><b>336x</b><span>Outlier benchmark</span></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="channel-strip" aria-label="Channel snapshot from the supplied source package">
+        <span class="channel-strip-label">SOURCE CHANNEL SNAPSHOT</span>
+        <span>CHANNEL <b>@StickerOnee → SILA CINEMA</b></span>
+        <span>SUBSCRIBERS <b>27,729 (€ Monetized)</b></span>
+        <span>VIDIQ MAX <b>90/100 – 98/100</b></span>
+        <span>FORMAT <b>35–40m · 4K · RW Sparse 2–6w + EN/FR CC</b></span>
+      </div>
+      <div class="stats-grid" aria-label="Vault overview">
+        <div class="stat-card">
+          <div class="stat-top"><span>Film library</span><span class="stat-symbol">◈</span></div>
+          <div class="stat-value" id="statFilms">10</div>
+          <div class="stat-note">Cinematic concepts</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top"><span>Story chapters</span><span class="stat-symbol">⌁</span></div>
+          <div class="stat-value" id="statChapters">80</div>
+          <div class="stat-note">Eight chapters per film</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top"><span>Visual zones</span><span class="stat-symbol">◎</span></div>
+          <div class="stat-value" id="statZones">50</div>
+          <div class="stat-note">Controlled environments</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top"><span>Thumbnail briefs</span><span class="stat-symbol">▣</span></div>
+          <div class="stat-value" id="statThumbs">30</div>
+          <div class="stat-note">A / B / C concepts</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="release-plan" aria-labelledby="release-heading">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">01 / RELEASE STRATEGY</p>
+          <h2 id="release-heading">The locked release sequence</h2>
+          <p class="section-sub">The original release order is preserved. Select any release to jump directly to its film file.</p>
+        </div>
+      </div>
+      <div class="sequence-shell">
+        <div class="sequence-head">
+          <div class="sequence-title">VIDIQ MAX RELEASE ROADMAP</div>
+          <div class="sequence-caption">Space out "Baby+Mother" films (05 & 08) and start with your strongest 336x outlier match.</div>
+        </div>
+        <div class="sequence-rail" id="seqNav" aria-label="Film release sequence"></div>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="SILA CINEMA production workspace">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">02 / MASTER PRODUCTION VAULT</p>
+          <h2>Every film. Every production detail.</h2>
+          <p class="section-sub">Open a film to access its complete source package and copy-ready production materials.</p>
+        </div>
+      </div>
+
+      <div class="workspace-toolbar" id="workspace-toolbar">
+        <div class="tab-buttons" role="tablist" aria-label="Workspace views">
+          <button class="tab-btn active" id="tabVaultBtn" role="tab" aria-selected="true" type="button" data-tab="vault">🎬 Film vault</button>
+          <button class="tab-btn" id="tabMatrixBtn" role="tab" aria-selected="false" type="button" data-tab="matrix">📊 vidIQ intelligence</button>
+        </div>
+        <label class="search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input type="search" id="searchInput" class="search-input" placeholder="Search films, characters, creatures, keywords..." aria-label="Search the SILA CINEMA vault">
+        </label>
+        <div class="toolbar-actions">
+          <button class="small-btn" type="button" id="exportJsonBtn">↓ Export JSON</button>
+          <button class="small-btn" type="button" id="exportMdBtn">↓ Export Markdown</button>
+        </div>
+      </div>
+
+      <section class="vault-view" id="vaultView" role="tabpanel" aria-labelledby="tabVaultBtn">
+        <div class="vault-meta">
+          <div class="vault-count" id="vaultCount">10 FILMS · RELEASE ORDER</div>
+          <div class="vault-hint"><strong id="prodCount">0 / 10</strong> films produced · Progress is saved in this browser.</div>
+        </div>
+        <div class="progress-track" aria-label="Overall production progress"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="filter-buttons" style="margin:14px 0 17px;" aria-label="Filter films">
+          <button class="filter-btn active" type="button" data-filter="all">All films <span id="countAll"></span></button>
+          <button class="filter-btn" type="button" data-filter="pending">Not produced <span id="countPending"></span></button>
+          <button class="filter-btn" type="button" data-filter="done">Produced <span id="countDone"></span></button>
+        </div>
+        <div class="film-grid" id="filmGrid"></div>
+      </section>
+
+      <section class="matrix-view" id="matrixView" role="tabpanel" aria-labelledby="tabMatrixBtn" hidden>
+        <div class="matrix-intro">
+          <strong>VIDIQ MAX · KEYWORD & OUTLIER INTELLIGENCE</strong>
+          <p>The keyword volumes, scores, competition figures and outlier examples below are preserved from your supplied vault package. They are shown as source data, not as a live refresh.</p>
+        </div>
+        <div class="table-scroll-wrap">
+          <div class="section-box" style="margin-bottom:24px;">
+<div class="section-title">🔥 12 VERIFIED HIGH-VOLUME / LOW-COMPETITION KEYWORDS (LIVE VIDIQ MAX PULL)</div>
+<table class="data-table">
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Monthly Searches</th>
+<th>Competition (0–100)</th>
+<th>vidIQ Overall Score</th>
+<th>Strategic Usage in SILA CINEMA</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>ai movie</strong></td><td>5,214,789</td><td>30.30 (Low)</td><td><strong>87.88 / 100</strong></td><td>Primary Tag #1 &amp; Core Title Tail</td></tr>
+<tr><td><strong>english movie</strong></td><td>4,866,192</td><td>27.30 (Low)</td><td><strong>88.97 / 100</strong></td><td>Global Tier-1 Discovery Tag</td></tr>
+<tr><td><strong>ai film</strong></td><td>4,560,014</td><td>32.40 (Low)</td><td><strong>86.68 / 100</strong></td><td>Primary Title Tail &amp; Tag</td></tr>
+<tr><td><strong>ai movies</strong></td><td>3,437,106</td><td>29.80 (Low)</td><td><strong>86.62 / 100</strong></td><td>Core Channel Tag</td></tr>
+<tr><td><strong>full movie english</strong></td><td>2,309,967</td><td>33.20 (Low)</td><td><strong>83.72 / 100</strong></td><td>Bilingual Bridge Keyword</td></tr>
+<tr><td><strong>monster movie</strong></td><td>1,415,574</td><td>46.20 (Med)</td><td><strong>77.00 / 100</strong></td><td>Creature Feature Title Tail (Films 03, 07, 08)</td></tr>
+<tr><td><strong>full ai movie</strong></td><td>828,640</td><td>33.60 (Low)</td><td><strong>79.57 / 100</strong></td><td>High-Converting Title Tail (Films 01, 06, 08)</td></tr>
+<tr><td><strong>sci fi movies</strong></td><td>579,531</td><td>34.50 (Low)</td><td><strong>77.82 / 100</strong></td><td>Core Niche Tag</td></tr>
+<tr><td><strong>robot movie</strong></td><td>527,263</td><td>40.00 (Low)</td><td><strong>75.00 / 100</strong></td><td>Mech/Cyber-Hound Title Tail (Films 04, 10)</td></tr>
+<tr><td><strong>survival movie</strong></td><td>436,964</td><td>38.50 (Low)</td><td><strong>75.12 / 100</strong></td><td>Core Survival Tag</td></tr>
+<tr><td><strong>alien movie</strong></td><td>425,854</td><td>35.00 (Low)</td><td><strong>72.00 / 100</strong></td><td>Replaces dead "alien invasion movie" phrase</td></tr>
+<tr><td><strong>full sci fi movie</strong></td><td>57,707</td><td>33.90 (Low)</td><td><strong>69.08 / 100</strong></td><td>English Tier-1 Title Tail</td></tr>
+</tbody>
+</table>
+</div>
+<div class="section-box">
+<div class="section-title">🚀 VERIFIED BREAKOUT OUTLIER VIDEOS (LIVE VIDIQ MAX DATABASE)</div>
+<table class="data-table">
+<thead>
+<tr>
+<th>Outlier Video Title</th>
+<th>Channel &amp; Subs</th>
+<th>Views &amp; Multiplier</th>
+<th>Matched SILA CINEMA Film</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Hunted on a Forbidden Island... A Little Creature Protects Her &amp; Finds a Family | RAKU 2</strong></td><td>13.5K subs</td><td><strong>2,898,290 views (336x!)</strong></td><td>Release #1 (Film 05) &amp; Release #6 (Film 01)</td></tr>
+<tr><td><strong>He Returned From Space and Found Humanity Had Disappeared | Full Sci-Fi Mystery Movie (4K)</strong></td><td>Fantastic Movies Ai (2,350 subs)</td><td><strong>87,587 views (257.52x!)</strong></td><td>Release #10 (Film 06 Upgraded)</td></tr>
+<tr><td><strong>HEART OF STEEL: A Junkyard Fighter Challenges the Undefeated Mech Queen</strong></td><td>TaleSlice (1,570 subs)</td><td><strong>69,310 views (170.65x!)</strong></td><td>Release #2 (Film 04 — War Mech)</td></tr>
+<tr><td><strong>One Last Song for Her Dying Baby—Then the Human Stepped Through the Blizzard</strong></td><td>HFY Sci-Fi</td><td><strong>148x Breakout</strong></td><td>Release #1 (Film 05) &amp; Release #6 (Film 01)</td></tr>
+<tr><td><strong>The Queen Lost a Daughter Years Ago... And a Human Just Brought Her Back Home</strong></td><td>HFY Reddit</td><td><strong>94x Breakout</strong></td><td>Release #1 (Film 05 — 50ft Mother Alien)</td></tr>
+<tr><td><strong>ISLAND ZERO | Full Sci-Fi Movie English HD</strong></td><td>Sci-Fi Feature</td><td><strong>68x Breakout</strong></td><td>Release #4 (Film 03 — Signal Zero Trap)</td></tr>
+<tr><td><strong>They Sent Every Alien to Kill One Robot — He Won Every Time, Until His Own Friend</strong></td><td>TransformX AI (1,330 subs)</td><td><strong>79,038 views (66.10x!)</strong></td><td>Release #5 (Film 07) &amp; Release #8 (Film 02)</td></tr>
+<tr><td><strong>A Deadly Creature Is Hunting Everyone in This Quiet Town | FREE MOVIE</strong></td><td>Feature Channel</td><td><strong>47.7x Breakout</strong></td><td>Release #4 (Film 03 — Voice-Mimic Monster)</td></tr>
+<tr><td><strong>Robot Dog Led a Scientist to a Hidden Humanoid Robot — AI Sci-Fi Mystery</strong></td><td>1,260 subs</td><td><strong>13.25x Breakout</strong></td><td>Release #7 (Film 10 — Blind Soldier &amp; Robot Dog)</td></tr>
+<tr><td><strong>He Entered the World of the Dead | WORLD READER — Full AI Sci-Fi Movie</strong></td><td>BDNV AI FILMS (1,560 subs)</td><td><strong>102,395 views (5.94x)</strong></td><td>Release #3 (Film 09 — 6 Miles Underground)</td></tr>
+</tbody>
+</table>
+</div>
+        </div>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <span class="footer-brand">SILA CINEMA · BY SILA PRODUCTIONS</span>
+      <span>10 FILMS · ONE PRODUCTION VAULT</span>
+      <span>STORY · VISUALS · PACKAGING · RELEASE</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard</div>
+
+  <script>
+const SILA_FILMS = [
+  {
+    releaseOrder: 1,
+    filmId: "FILM 05",
+    codeName: "UMUBUMBE UTAZWI",
+    vidiqScoreRW: 93,
+    vidiqScoreEN: 97,
+    conceptStatus: "🔥 STRONGEST (Release #1)",
+    outlierRef: "336x RAKU-2 (2.9M views) + 94x Queen's Baby + 35x Unknown Planet",
+    runtime: "38:15",
+    rwTitle: "UMUBUMBE UTAZWI: She Saved a Baby Alien — Then Its 50-Foot Mother Found Her | AI Film",
+    enTitle: "She Saved a Baby Alien — Then Its 50-Foot Mother Found Her | Full Sci Fi Movie (4K)",
+    frTitle: "LA PLANÈTE INCONNUE : Elle Sauve un Bébé Alien, Sa Mère de 15m la Trouve | AI Film 4K",
+    lessTalkRule: "Lone Human Survivor + Cracked Oxygen Regulator (O2 at 8%): Dr. Elena is the only human on the planet; speaking wastes precious oxygen, so she only murmurs 2–4 Kinyarwanda words to her suit log and the baby creature ('Humeka buhoro...', 'Ngwino hano, muto', 'Ntugire ubwoba').",
+    characters: [
+      { id: "CHAR_01", name: "DR. ELENA VANCE (Lone Crashed Astronaut)", dna: "33-year-old astrobiologist. Dark hair inside a cracked gold-visored white NASA-punk pressure helmet, torn orange-and-white EVA suit with a leaking chest O2 valve, carrying a plasma flare-pistol." },
+      { id: "CHAR_02", name: "THE SKY-TITAN & CALF (Juvenile + 50ft Armored Mother)", dna: "A dog-sized six-legged bioluminescent cyan-scaled baby alien creature Elena pulls from a boiling tar-pit in Act 1—and its colossal 50-foot skyscraper-sized armored Mother with glowing turquoise crest-plates and four golden eyes." },
+      { id: "CHAR_03", name: "RAZOR-WING SWARMERS (Primary Lethal Threat)", dna: "Pack of 8-foot obsidian pterosaur-scorpions with translucent chitin wings that hunt across the floating basalt cliffs." },
+      { id: "CHAR_04", name: "CORPORATE STERILIZATION POD (Secondary Threat / Trap)", dna: "An automated corporate black-box recovery pod programmed to incinerate contaminated biological survivors with red thermal lasers (119x Trap Twist)." }
+    ],
+    zones: [
+      "ZONE_01 — The Floating Basalt Pillar Valley: Surreal alien landscape of hovering magnetic rocks and violet mist.",
+      "ZONE_02 — The Boiling Sulfur Tar-Pits: Steaming black pools where Elena rescues the sinking baby alien.",
+      "ZONE_03 — The Bioluminescent Coral Caverns: Giant glowing cyan fungal arches where they shelter at night.",
+      "ZONE_04 — The Sterilization Beacon Crater (The Trap): Scorched clearing around a pulsing red corporate pod.",
+      "ZONE_05 — The High Plateau Escape Shuttle: Intact long-range shuttle perched on a cliff overlooking an alien ocean."
+    ],
+    acts: {
+      act1: "ACT 1 (00:00–09:15) | Kinyarwanda: Nyuma yo kugwa wenyine ku Mubumbe Utazwi afite umwuka muke, Elena akura akana k'igikoko cya Alien mu cyobo cy'uburozi ('Ntugire ubwoba...'). | English: Crash-landing alone on an unmapped planet with a leaking O2 valve, Dr. Elena risks her last cable to pull a glowing cyan baby alien from a boiling tar-pit. The grateful juvenile follows her into the caves.",
+      act2: "ACT 2 (09:15–22:30) | Kinyarwanda: Elena agera ku cyuma cy'ubutabazi azi ko abonye umwuka, ariko icyo cyuma kigerageza kumutwika ngo kitanduza isi (119x Trap). Inyamaswa za Razor-Wings zihita zimugota ku manga. | English: Tracking her ship's recovery beacon for oxygen, Elena discovers the pod is a corporate sterilization trap programmed to incinerate survivors. Fleeing to the cliffs, she and the baby alien are cornered by five 8-foot Razor-Wing predators.",
+      act3: "ACT 3 (22:30–37:45) | Kinyarwanda: Ubwo inyamaswa zigiye kubica, nyina w'aka kana ureshya na metero 15 (50-Foot Mother) azamuka mu kabande! Amenagura za nyamaswa akanaterura Elena ku mutwe we akamugeza ku cyogajuru gishobora kuguruka! | English: As the Razor-Wings dive, the canyon trembles—the calf's 50-foot Armored Mother Sky-Titan rises from the mist (336x Payoff)! She crushes the predators and corporate drone, then gently lifts Elena onto her broad turquoise head up to the Escape Shuttle!",
+      act4: "ACT 4 (37:45–38:15 — Part 2 Hook) | Kinyarwanda: Mbere yo kwinjira mu cyogajuru, Elena abona irembo rinini rya kera riva munsi y'inyanja y'uwo mubumbe! | English: At the shuttle airlock, Elena looks across the alien ocean as a mile-wide ancient star-gate rises glowing from the waves."
+    },
+    synopsisEN: "Stranded alone on a hostile alien world with a leaking oxygen tank, a crashed astronaut risks her life to pull a helpless baby alien creature from a boiling tar-pit. When a corporate sterilization trap and winged predators corner her on a cliff, the baby's colossal 50-foot Mother comes to collect her debt. Watch UMUBUMBE UTAZWI in 4K Ultra HD by SILA CINEMA.",
+    synopsisRW: "Nyuma yo kugwa wenyine ku Mubumbe Utazwi afite umwuka muke mu masike ye, umushakashatsi Elena akura akana k'igikoko cya Alien mu cyobo cy'uburozi. Ubwo inyamaswa zicanyi zimugose ku manga, nyina w'ako kana ureshya n'igorofa (50-Foot Mother) araza akamubera ingabo! Kurikira iyi Filime Nyarwanda Yuzuye ya Siyanse muri 4K kuri SILA CINEMA.",
+    chapters: [
+      "00:00 — Chapter 1: Crash on the Unknown Planet / Kugwa ku Mubumbe Utazwi",
+      "04:40 — Chapter 2: The Baby in the Tar-Pit [Mid-Roll Ad 1 @ 04:35]",
+      "09:20 — Chapter 3: Night in the Blue Cavern [Mid-Roll Ad 2 @ 09:15]",
+      "14:05 — Chapter 4: The Sterilization Pod Trap [Mid-Roll Ad 3 @ 14:00]",
+      "18:40 — Chapter 5: Cornered by Razor-Wings [Mid-Roll Ad 4 @ 18:35]",
+      "23:15 — Chapter 6: The Baby's Cry Echoes [Mid-Roll Ad 5 @ 23:10]",
+      "28:05 — Chapter 7: The 50-Foot Mother Rises [Mid-Roll Ad 6 @ 28:00]",
+      "35:15 — Chapter 8: The Ocean Gate Awakens (Part 2 Hook)"
+    ],
+    thumbnails: [
+      "THUMBNAIL A (336x Outlier Match): Tiny astronaut Elena in her orange-and-white spacesuit standing beside a glowing cyan baby alien while its colossal 50-foot turquoise Mother towers behind them in the mist. TEXT: '50-FOOT MOTHER'",
+      "THUMBNAIL B (Visor Reflection): Extreme close-up of Elena's cracked helmet visor reflecting a massive glowing turquoise eye 10 times bigger than her head. TEXT: 'IT FOUND HER'",
+      "THUMBNAIL C (Action Payoff): The 50-foot Alien Titan swatting winged black predators out of the sky while Elena and the baby alien shelter between its front legs. TEXT: 'SHE SAVED ITS BABY'"
+    ],
+    pinnedComment: "🦕 Nyina w'igikoko ureshya na metero 15 yaje gutabara uwakijije umwana we! Andika \"UMUBUMBE PART 2\" muri comments niba ushaka kubona ikiri muri rya rembo ryo mu nyanja!\n🌍 She saved the baby... so the 50-foot Mother saved her! Comment \"UMUBUMBE PART 2\" below if you want Part 2! (Turn on [CC] for English & French Subtitles!)",
+    tags: "ai movie, english movie, ai film, ai movies, full movie english, monster movie, full ai movie, sci fi movies, survival movie, alien movie, sci fi movie, full sci fi movie, ai movies full, sci fi thriller, science fiction movies, ai short film, sila cinema, sila productions, umubumbe utazwi, she saved a baby alien",
+    hashtags: "#AIFilm #AIMovie #FullSciFiMovie #MonsterMovie #SurvivalMovie #SILACINEMA"
+  },
+  {
+    releaseOrder: 2,
+    filmId: "FILM 04",
+    codeName: "UMUSENYI W'ICYUMA",
+    vidiqScoreRW: 96,
+    vidiqScoreEN: 97,
+    conceptStatus: "✅ STRONG (Release #2)",
+    outlierRef: "170.65x Heart of Steel + 302K in 7d AI Awakening + 22x Sands of Steel",
+    runtime: "36:30",
+    rwTitle: "UMUSENYI W'ICYUMA: She Reprogrammed a War Mech to Save the Last Train | Robot Movie (4K)",
+    enTitle: "She Reprogrammed a War Mech to Save the Last Train | Post Apocalyptic Movie (4K) | AI Film",
+    frTitle: "SABLES D'ACIER : Elle Reprogramme un Robot Géant Pour Sauver le Train | Robot Movie 4K",
+    lessTalkRule: "Lone Human Engineer + Non-Verbal War-Mech + Vocal-Lock Zombie Robots: Nyra is the only human aboard the locomotive; the rogue robot hive triangulates human voice/radio frequencies, so she communicates with Goliath-7 via wrench-taps and 2–4 word whispers ('Rinda gari ya moshi!', 'Menagura inzira').",
+    characters: [
+      { id: "CHAR_01", name: "NYRA (Armored Train Engineer)", dna: "34-year-old wasteland locomotive mechanic. Braided hair, oil-streaked dark skin, brass welding goggles, wearing copper-plated desert leather armor and carrying an EMP arc-lance." },
+      { id: "CHAR_02", name: "UNIT GOLIATH-7 (Reprogrammed 14ft Heavy War-Mech)", dna: "A rusted, battle-scarred bipedal heavy artillery siege-mech with a glowing warm-amber optical visor and hydraulic crusher-claws that Nyra reprogrammed on the rear flatbed." },
+      { id: "CHAR_03", name: "THE NECRO-DROID HORDE (Primary Lethal Threat)", dna: "Hundreds of sand-corroded, twitching bipedal robots infected by a black nanite virus with glowing toxic-green eyes." },
+      { id: "CHAR_04", name: "DEPOT 9 SWITCHYARD (Secondary Threat / Trap)", dna: "A refueling station hijacked by the robot hive broadcasting a fake green 'Clear Track' signal to derail the train (119x Trap Twist)." }
+    ],
+    zones: [
+      "ZONE_01 — The Dune-Sea Rail Line: Raised steel train tracks cutting through towering red sand dunes and rusted war-tanks.",
+      "ZONE_02 — The Armored Locomotive Flatbed: Heavy steel car where Goliath-7 stands chained during repairs.",
+      "ZONE_03 — Depot 9 Switchyard (The Trap): Corroded steel water-towers crawling with camouflaged Necro-Droids.",
+      "ZONE_04 — The Canyon Trestle Bridge: Narrow iron railway bridge spanning a 500-foot desert gorge.",
+      "ZONE_05 — Sanctuary Citadel Tunnel: Massive mountain blast-door entrance at the end of the rail line."
+    ],
+    acts: {
+      act1: "ACT 1 (00:00–08:45) | Kinyarwanda: Mu butayu bwa Sands of Steel, umukanishi Nyra arimo gusana umutima w'imashini nini y'intambara (Goliath-7) iri inyuma kuri gari ya moshi y'imitamenwa. | English: Driving the last armored seed-train across the scorching wasteland, engineer Nyra reprograms and welds a blue fusion core into Goliath-7, a scarred 14-foot War-Mech bolted to the flatbed.",
+      act2: "ACT 2 (08:45–21:30) | Kinyarwanda: Kuri Depot 9 haka itara ry'icyatsi rivuga ko inzira ari nyabagendwa, ariko ni umutego w'imashini zanduye (Necro-Droids)! Imashini magana zisimbukira kuri gari ya moshi. | English: Automated green signals at Depot 9 lure the train into a refueling stop—revealing a Necro-Droid Hive ambush (119x Trap)! Hundreds of green-eyed zombie-robots swarm the locomotive as Nyra slams the throttle toward the Canyon Bridge.",
+      act3: "ACT 3 (21:30–36:00) | Kinyarwanda: Imashini nini y'umwanzi ifunga ikiraro. Nyra afungura iminyururu ya Goliath-7! Iyo mashini ye irwana n'imashini magana hejuru ya gari ya moshi ikayigeza mu buhungiro! | English: With a siege-crawler blocking the Canyon Trestle Bridge, Nyra releases Goliath-7's chains (170x Mech Payoff)! The 14-foot War-Mech charges across the roof of the speeding train, smashing the horde and ramming the blocker into the gorge!",
+      act4: "ACT 4 (36:00–36:30 — Part 2 Hook) | Kinyarwanda: Bageze mu musozi, radar ya Goliath-7 yerekana uruganda runini munsi y'umucanga rukora imashini 10,000 nshya! | English: Safe inside the mountain tunnel, Goliath-7's radar detects a mile-long subterranean Factory-Crawler beneath the dunes."
+    },
+    synopsisEN: "To save the last armored train crossing a post-apocalyptic desert overrun by nanite-infected zombie robots, a lone female mechanic reprograms a rusted 14-foot War-Mech. When a refueling station turns out to be a robot hive trap, steel clashes with steel on a speeding locomotive. Watch this 4K Robot Movie & AI Film by SILA CINEMA.",
+    synopsisRW: "Kugira ngo arokore gari ya moshi ya nyuma Bambukiranya ubutayu bwuzuye imashini zanduye virusi, umukanishi Nyra asubiza ubuzima mu mashini nini y'urugamba ya metero 4.5 (Goliath-7). Reba iyi Filime Nyarwanda Yuzuye ya Siyanse muri 4K kuri SILA CINEMA.",
+    chapters: [
+      "00:00 — Chapter 1: The Last Armored Train / Gari ya Moshi ya Nyuma",
+      "04:25 — Chapter 2: Reprogramming Goliath-7 [Mid-Roll Ad 1 @ 04:20]",
+      "08:50 — Chapter 3: The Depot 9 Signal Trap [Mid-Roll Ad 2 @ 08:45]",
+      "13:35 — Chapter 4: Swarm on the Steel Roof [Mid-Roll Ad 3 @ 13:30]",
+      "18:15 — Chapter 5: Silence in the Engine Cab [Mid-Roll Ad 4 @ 18:10]",
+      "22:50 — Chapter 6: Unchaining the War-Mech [Mid-Roll Ad 5 @ 22:45]",
+      "27:35 — Chapter 7: Duel on the Canyon Bridge [Mid-Roll Ad 6 @ 27:30]",
+      "34:00 — Chapter 8: The Factory Under the Sand (Part 2 Hook)"
+    ],
+    thumbnails: [
+      "THUMBNAIL A (170x Mech Outlier): The 14ft rusted amber-eyed War-Mech (Goliath-7) standing on top of a speeding desert train, smashing through a swarm of green-eyed robots. TEXT: 'WAR MECH AWAKENS'",
+      "THUMBNAIL B (Reprogramming Hook): Nyra in welding goggles inserting a glowing blue core into the open chest of the giant War-Mech as zombie-robots claw at the cab window. TEXT: 'SHE REPROGRAMMED IT'",
+      "THUMBNAIL C (High-Speed Train Clash): Goliath-7 locking hydraulic claws with a giant spider-mech on a narrow canyon railway bridge above a fiery gorge. TEXT: 'SAVE THE TRAIN'"
+    ],
+    pinnedComment: "🚂 Goliath-7 hejuru ya gari ya moshi yari intambara idasanzwe! Andika \"UMUSENYI PART 2\" muri comments niba ushaka kubona uko bazahangana na rwa ruganda ruri munsi y'umucanga!\n🤖 14-Foot Reprogrammed War-Mech vs. 500 Rogue Robots! Comment \"UMUSENYI PART 2\" below for Part 2! (English & French [CC] Subtitles Ready!)",
+    tags: "ai movie, robot movie, post apocalyptic movie, ai film, english movie, ai movies, full movie english, full ai movie, sci fi movies, sci fi action movie, survival movie, full sci fi movie, ai movies full, science fiction movies, sila cinema, umusenyi w'icyuma, war mech movie, zombie robots",
+    hashtags: "#RobotMovie #AIMovie #PostApocalypticMovie #AIFilm #SciFiAction #SILACINEMA"
+  },
+  {
+    releaseOrder: 3,
+    filmId: "FILM 09",
+    codeName: "MUNSI Y'UBUTAKA",
+    vidiqScoreRW: 98,
+    vidiqScoreEN: 98,
+    conceptStatus: "🏆 HIGHEST SCORE (98/100 • Release #3)",
+    outlierRef: "114x Terradiclus + 5.94x World Reader (102K views) + 3.65x AION",
+    runtime: "36:00",
+    rwTitle: "MUNSI Y'UBUTAKA: 6 Miles Underground, They Found a World That Shouldn't Exist | AI Film",
+    enTitle: "6 Miles Underground, a Father and His Deaf Son Found a Hidden World | Full Sci Fi Movie",
+    frTitle: "SOUS TERRE : À 10 Km Sous Terre, Ils Découvrent un Monde Impossible | Full AI Movie 4K",
+    lessTalkRule: "Deaf Son (Sign Language) + 10x Seismic Rock Amplification: 6 miles underground inside solid quartz-basalt tunnels, any spoken phrase echoes 10x and triggers rockfalls or draws blind Tunnel-Crawlers. Jonah and his deaf son Milo use sign language and 2–4 word lip-read whispers ('Reba imbere yawe', 'Ntukandagire cyane').",
+    characters: [
+      { id: "CHAR_01", name: "JONAH (Subterranean Drill Engineer)", dna: "41-year-old geothermal driller in a charcoal-and-amber armored vest with shoulder LED lamps and a silent pneumatic rock-jack." },
+      { id: "CHAR_02A", name: "MILO (12yo Deaf Son)", dna: "12-year-old boy wearing a silver subterranean thermal jacket with a vibrating cyan seismic wristband that flashes when rock vibrations approach." },
+      { id: "CHAR_02B", name: "IMANZI / THE BORE-GUARDIAN (14ft Crystalline Golem)", dna: "Ancient subterranean silicon-crystal and glowing amber-magma biomechanical guardian pinned under a broken tungsten drill-head that Jonah and Milo free in Act 1." },
+      { id: "CHAR_03", name: "SUB-MANTLE TUNNEL-CRAWLERS (Primary Lethal Threat)", dna: "Blind biomechanical centipede-horrors with rotating drill-mandibles that hunt acoustic echoes through solid stone." }
+    ],
+    zones: [
+      "ZONE_01 — Breached Sub-Level 14: Brutalist concrete bunker split open by glowing cyan quartz fissures 6 miles underground.",
+      "ZONE_02 — The Wrecked Mole-Driller Cavern: Giant broken drilling machine surrounded by glowing crystal stalagmites.",
+      "ZONE_03 — The Magma-Vent Pipe Bridge: Narrow steel geothermal pipe spanning a glowing orange lava fissure.",
+      "ZONE_04 — Surface Lift Alpha (The Thermite Trap): Vertical elevator shaft rigged with incendiary purge charges (119x Twist).",
+      "ZONE_05 — The Impossible Hollow-Earth Dome: Vast, prehistoric subterranean biosphere lit by towering bioluminescent quartz pillars and waterfalls."
+    ],
+    acts: {
+      act1: "ACT 1 (00:00–08:45) | Kinyarwanda: Kuri kilometero 10 munsi y'isi, imashini icukura ikora ku buvumo bw'inyamaswa z'impumyi. Jonah n'umuhungu we utumva (Milo) babona igihangange cy'urutare (Imanzi) cyafashwe n'icyuma bakagikiza. | English: Six miles beneath Earth's crust, a deep-mantle drill breaches a nest of blind Tunnel-Crawlers. Trapped on Sub-Level 14, engineer Jonah and his 12-year-old deaf son Milo free a 14-foot Crystalline Bore-Guardian pinned under a collapsed drill.",
+      act2: "ACT 2 (08:45–21:30) | Kinyarwanda: Bageze kuri Lift izamuka hejuru, akuma ko ku kuboko kwa Milo kabereka ko ubuyobozi bwashyizemo ibisasu by'umuriro muri lift (119x Trap)! Inyamaswa za Tunnel-Crawlers zibagotera ku iteme rya magma. | English: Reaching Surface Lift Alpha, Milo's seismic wristband detects high-frequency timers—Upper Administration rigged the rescue lift with thermite bombs to seal the breach (119x Trap). Retreating onto the Magma-Vent Pipe, three Tunnel-Crawlers corner them.",
+      act3: "ACT 3 (21:30–35:30) | Kinyarwanda: Cya gihangange cy'urutare (Imanzi) kiva mu rukuta kikamenagura za nyamaswa! Aho kuzamuka hejuru, Imanzi icukura urukuta rw'ibuye ikabinjiza mu isi nshya itangaje iri munsi y'ubutaka! | English: The basalt wall shatters as the 14-foot Bore-Guardian smashes through, hurling the crawlers into the lava! Turning to the solid crystal wall, the Guardian opens a hidden passage into a breathtaking, impossible Hollow-Earth world!",
+      act4: "ACT 4 (35:30–36:00 — Part 2 Hook) | Kinyarwanda: Muri iyo si yo munsi y'ubutaka, babona umujyi munini w'amabuye yaka urumuri rw'ubururu! | English: Across the underground crystal lake stands an ancient glowing city guarded by hundreds of Bore-Guardians."
+    },
+    synopsisEN: "Trapped 6 miles underground where solid rock walls amplify every sound 10x, a drill engineer and his 12-year-old deaf son free a trapped 14-foot Crystalline Guardian. When the surface rescue elevator turns out to be a thermite bomb trap, the ancient titan opens the wall into a hidden world that shouldn't exist. Watch this 98/100 vidIQ-rated Full Sci Fi Movie & AI Film by SILA CINEMA.",
+    synopsisRW: "Kuri kilometero 10 munsi y'isi aho ijwi ryose ryikuba incuro 10 mu rutare, umukanishi Jonah n'umuhungu we utumva (Milo) bakiza igihangange cy'urutare (Imanzi). Ubwo inzira isubira hejuru ihindutse umutego, Imanzi ibinjiza mu isi nshya itangaje yo munsi y'ubutaka! Reba iyi Filime Nyarwanda Yuzuye muri 4K.",
+    chapters: [
+      "00:00 — Chapter 1: 6 Miles Beneath the Crust / Munsi y'Ubutaka",
+      "04:25 — Chapter 2: The Trapped Crystal Titan [Mid-Roll Ad 1 @ 04:20]",
+      "08:50 — Chapter 3: Seismic Sign Language [Mid-Roll Ad 2 @ 08:45]",
+      "13:25 — Chapter 4: The Thermite Elevator Trap [Mid-Roll Ad 3 @ 13:20]",
+      "17:55 — Chapter 5: Cornered Over the Magma [Mid-Roll Ad 4 @ 17:50]",
+      "22:20 — Chapter 6: Fist of Living Quartz [Mid-Roll Ad 5 @ 22:15]",
+      "27:05 — Chapter 7: The World That Shouldn't Exist [Mid-Roll Ad 6 @ 27:00]",
+      "33:30 — Chapter 8: The Subterranean City (Part 2 Hook)"
+    ],
+    thumbnails: [
+      "THUMBNAIL A (98/100 Hidden World Hook): Jonah and 12yo Milo standing at the broken rock threshold looking out at a colossal glowing cyan subterranean crystal world and a 14ft magma-veined stone Guardian. TEXT: '6 MILES UNDERGROUND'",
+      "THUMBNAIL B (Protector Bond): Milo touching his glowing cyan wristband against the massive amber-magma crystal fist of the 14ft Bore-Guardian in a dark tunnel. TEXT: 'IT REMEMBERED HIM'",
+      "THUMBNAIL C (Claustrophobic Silence): Jonah and Milo pressed flat against a crystal crevice while a drill-toothed biomechanical centipede slithers past their boots. TEXT: '1 SOUND = CAVE IN'"
+    ],
+    pinnedComment: "💎 Kuri kilometero 10 munsi y'isi, bahavumbuye isi itangaje! Andika \"MUNSI PART 2\" muri comments niba ushaka kubona ibiri muri wa mujyi wo munsi y'ubutaka!\n🌋 6 miles beneath the crust lies a world that shouldn't exist! Comment \"MUNSI PART 2\" below for Part 2! (English & French [CC] Subtitles Included!)",
+    tags: "ai film, ai movie, full sci fi movie, english movie, ai movies, full movie english, survival movie, monster movie, full ai movie, sci fi movies, sci fi movie, science fiction movies, ai short film, sila cinema, munsi y'ubutaka, 6 miles underground, hidden world movie",
+    hashtags: "#AIFilm #FullSciFiMovie #AIMovie #SurvivalMovie #SciFiMovies #SILACINEMA"
+  },
+  {
+    releaseOrder: 4,
+    filmId: "FILM 03",
+    codeName: "UMUTEGO W'UBUTABAZI",
+    vidiqScoreRW: 95,
+    vidiqScoreEN: 90,
+    conceptStatus: "✅ STRONG (Release #4)",
+    outlierRef: "119x Rescue Trap + 68x Island Zero + 47.7x Deadly Creature Hunting",
+    runtime: "37:00",
+    rwTitle: "UMUTEGO W'UBUTABAZI: Signal Zero | Sci Fi Thriller & Monster Movie (4K) | AI Film",
+    enTitle: "The SOS Was a Trap — Something Was Copying Their Voices | Monster Movie & Sci Fi Thriller",
+    frTitle: "LE SOS ÉTAIT UN PIÈGE : Une Créature Imite Leurs Voix Dans le Noir | Monster Movie 4K",
+    lessTalkRule: "Voice-Stealing Apex Predator: Anything spoken aloud is recorded by the Siren-Mimic's acoustic thorax and replayed from dark vents to lure teammates into opening doors! Vance and Kora must verify each other with hand-signs and 2–3 word coded whispers ('Ntukingure urugi', 'Si we uvuze!').",
+    characters: [
+      { id: "CHAR_01", name: "SGT. VANCE (Tactical Rescue Breacher)", dna: "39-year-old veteran breacher. Shaved head, scar over right eye, wearing heavy olive-drab armored EVA suit with shoulder strobe-lamp and thermal shotgun." },
+      { id: "CHAR_02A", name: "MEDIC KORA (Squad Partner)", dna: "33-year-old combat medic in a white-and-charcoal hazard rig carrying a bio-scanner tablet." },
+      { id: "CHAR_02B", name: "SUBJECT ECHO-01 (Caged 10ft Bio-Synthetic Hound Ally)", dna: "A scarred, 10-foot quadrupedal armored bio-synthetic mastiff locked in the base's lab because it hunts by thermal scent and cannot be fooled by voice mimicry; freed by Kora in Act 2." },
+      { id: "CHAR_03", name: "THE SIREN-MIMIC (Primary Lethal Threat)", dna: "A terrifying 11-foot biomechanical mantis-monster with a translucent acoustic chest-cavity that glows red when replaying stolen human voices." }
+    ],
+    zones: [
+      "ZONE_01 — Outpost Zero Landing Pad: Volcanic black-ash storm with flickering amber landing beacons.",
+      "ZONE_02 — The Abandoned Comms Center: Dark steel room where a severed helmet radio loops a recorded human SOS.",
+      "ZONE_03 — Bio-Lab Containment Cell 4: Reinforced glass vault housing the scarred Echo-01 Bio-Hound.",
+      "ZONE_04 — The Steam-Turbine Reactor Core: Labyrinth of red-lit industrial pipes and grating.",
+      "ZONE_05 — The Armored Dropship Ramp: Burning launch deck surrounded by volcanic vents."
+    ],
+    acts: {
+      act1: "ACT 1 (00:00–09:00) | Kinyarwanda: Itsinda ry'ubutabazi (Vance na Kora) rigera ku kigo cya Signal Zero gitabaza, bagasanga nta bantu barimo—ijwi ryatabazaga ririmo kuva mu muhogo w'igikoko cya Siren-Mimic (119x Trap)! | English: Answering a frantic SOS on a volcanic moon, rescuers Vance and Kora enter Outpost Zero—only to find the base empty and the distress call playing from the throat of an 11-foot Siren-Mimic hiding in the ceiling vents!",
+      act2: "ACT 2 (09:00–22:00) | Kinyarwanda: Igikoko cyigana ijwi rya Vance kugira ngo gishuke Kora. Bihisha muri Bio-Lab 4 aho babona imbwa nini y'ikoranabuhanga (Echo-01) itabeshywa n'amajwi, bakayirekura ngo ibafashe. | English: As the monster mimics Vance's voice over the intercom to lure Kora into the dark, they barricade themselves in Bio-Lab 4 and unlock Echo-01, a scarred 10-foot armored Bio-Hound that tracks the monster by scent.",
+      act3: "ACT 3 (22:00–36:30) | Kinyarwanda: Mu cyumba cya Reactor, Siren-Mimic igota Kora na Vance, ariko Echo-01 irayisimbukira ikayifata mu menyo y'icyuma mu gihe Vance afungura umuriro wa turbine! Bose uko ari 3 bararokoka! | English: Ambushed in the Steam-Turbine Core as the Mimic replays Kora's voice, Echo-01 lunges through the steam, pinning the monster against a high-voltage turbine while Vance triggers the blast-valve! All three escape aboard the Dropship!",
+      act4: "ACT 4 (36:30–37:00 — Part 2 Hook) | Kinyarwanda: Bari mu kirere, bumva ibindi bigo 100 byo ku yandi mezi bitangiye kohereza rya jwi ry'ubutabazi ry'ikinyoma! | English: In orbit, deep-space comms light up as 100 neighboring outposts begin broadcasting the exact same recorded SOS."
+    },
+    synopsisEN: "When a tactical rescue unit lands at a remote volcanic outpost to answer a human SOS, they walk straight into a nightmare: the crew is gone, and an 11-foot biomechanical monster is copying their voices in the dark. Their only hope is unleashing a caged 10-foot Bio-Hound immune to the mimic's tricks. Watch SIGNAL ZERO in 4K by SILA CINEMA.",
+    synopsisRW: "Ubwo itsinda ry'ubutabazi rigeze ku kigo cya Signal Zero gitabaza, basanga ari umutego: abakozi bagiye, kandi igikoko cya Siren-Mimic kirimo kwigana amajwi yabo mu mwijima! Reba iyi Filime Nyarwanda Yuzuye ya Siyanse muri 4K kuri SILA CINEMA.",
+    chapters: [
+      "00:00 — Chapter 1: The SOS on Outpost Zero / Umutego w'Ubutabazi",
+      "04:35 — Chapter 2: The Voice in the Vent [Mid-Roll Ad 1 @ 04:30]",
+      "09:05 — Chapter 3: Don't Answer the Radio [Mid-Roll Ad 2 @ 09:00]",
+      "13:50 — Chapter 4: Unleashing Unit Echo-01 [Mid-Roll Ad 3 @ 13:45]",
+      "18:20 — Chapter 5: It Sounds Just Like You [Mid-Roll Ad 4 @ 18:15]",
+      "22:55 — Chapter 6: Ambush in the Turbines [Mid-Roll Ad 5 @ 22:50]",
+      "27:35 — Chapter 7: Echo-01 vs The Siren-Mimic [Mid-Roll Ad 6 @ 27:30]",
+      "34:30 — Chapter 8: 100 Fake Signals (Part 2 Hook)"
+    ],
+    thumbnails: [
+      "THUMBNAIL A (Voice-Mimic Hook): An 11ft biomechanical monster holding a glowing human radio microphone in the dark with a red audio-waveform glowing in its throat while Vance and Kora hide below. TEXT: 'IT COPIED HER VOICE'",
+      "THUMBNAIL B (Fake SOS Trap): Kora reaching for a steel door while Vance grabs her shoulder; through the frosted glass stands a monster silhouette pretending to be a human. TEXT: 'FAKE SOS TRAP'",
+      "THUMBNAIL C (Bio-Hound Clash): The scarred 10ft armored Bio-Hound (Echo-01) tackling the biomechanical Mimic in a shower of orange sparks. TEXT: 'UNLEASH THE HOUND'"
+    ],
+    pinnedComment: "📻 Wakora iki wumvise ijwi rya mugenzi wawe kandi uzi ko ari iruhande rwawe? Andika \"UMUTEGO PART 2\" muri comments niba ushaka Igice cya 2!\n🚨 The SOS was a trap—and something was copying their voices! Comment \"UMUTEGO PART 2\" below for Part 2! (English & French [CC] Subtitles Ready!)",
+    tags: "monster movie, sci fi thriller, ai film, ai movie, english movie, ai movies, full movie english, full ai movie, sci fi movies, survival movie, full sci fi movie, sci fi movie, science fiction movies, sila cinema, umutego w'ubutabazi, signal zero",
+    hashtags: "#MonsterMovie #SciFiThriller #AIFilm #AIMovie #SurvivalMovie #SILACINEMA"
+  },
+  {
+    releaseOrder: 5,
+    filmId: "FILM 07",
+    codeName: "IGIHANGANGE CY'URUTARE",
+    vidiqScoreRW: 92,
+    vidiqScoreEN: 96,
+    conceptStatus: "✅ GOOD (96/100 EN • Release #5)",
+    outlierRef: "66.10x TransformX Giant Titan + 258x Lumz Chained Creature",
+    runtime: "37:30",
+    rwTitle: "IGIHANGANGE CY'URUTARE: They Cut the Chains of a Captured Alien Titan | Monster Movie",
+    enTitle: "They Cut the Chains of a Captured Alien Titan | GOLIATH | Sci Fi Action Movie (4K)",
+    frTitle: "PROJET GOLIATH : Ils Brisent les Chaînes d'un Titan Alien Captif | Monster Movie (4K)",
+    lessTalkRule: "Sub-Zero Neuro-Frost Gas Leak + Voice-Print Purge Mechs: The breached facility corridors are flooded with freezing white neuro-gas mist that paralyzes vocal cords on deep inhalation, and corporate Warden-Mechs triangulate human voices ('Gaca iminyururu!', 'Bihishe inyuma ye').",
+    characters: [
+      { id: "CHAR_01", name: "SOREN (Facility Chief Mechanic)", dna: "44-year-old ex-military exo-suit technician with a hydraulic prosthetic left arm, wearing a yellow-and-charcoal hazard rig and carrying a thermal bolt-cutter." },
+      { id: "CHAR_02A", name: "KIVU (16yo Junior Bio-Caretaker)", dna: "16-year-old apprentice caretaker who secretly fed the captured titan. Wearing an oversized rust-red breather-helmet and carrying a green laser-torch." },
+      { id: "CHAR_02B", name: "URUTARE / SUBJECT GOLIATH (Captured 15ft Alien Titan)", dna: "Towering 15-foot bipedal obsidian-stone armored alien giant with glowing turquoise bioluminescent chest-fissures, four soulful turquoise eyes, and broken cryo-chains on its wrists." },
+      { id: "CHAR_03", name: "CORPORATE WARDEN EXO-MECHS (Primary Lethal Threat)", dna: "Squad of 10-foot sterile white bipedal security mechs armed with plasma-rifles and shock-nets." }
+    ],
+    zones: [
+      "ZONE_01 — Bio-Containment Vault 09: Brutalist steel dungeon with hanging high-voltage chains and turquoise cryo-mist.",
+      "ZONE_02 — The Nerve-Frost Corridor: Subterranean concrete hallway filled with freezing white neuro-gas mist.",
+      "ZONE_03 — The Security Tram Bridge (The Trap): Underground rail bridge where an automated evac tram is packed with Warden-Mechs (119x Twist).",
+      "ZONE_04 — The Ore-Crusher Foundry: Giant rotating tungsten grinders and orange molten sparks.",
+      "ZONE_05 — The Mountain Blast-Door Hangar: 50-ton titanium doors opening out to a snowy mountain highway."
+    ],
+    acts: {
+      act1: "ACT 1 (00:00–09:00) | Kinyarwanda: Ubwo sosiyete itegetse ko abakozi n'ibiremwa byose birimbuka muri Vault 09, Soren na Kivu baca iminyururu y'igihangange cya Alien cy'ibuye (Goliath) ngo kitabagwa mu maboko! | English: During a corporate facility purge, mechanic Soren and young caretaker Kivu refuse to let 'Subject Goliath'—a 15-foot obsidian-armored Alien Titan—be executed, using their laser-torch and prosthetic arm to sever its chains!",
+      act2: "ACT 2 (09:00–22:00) | Kinyarwanda: Imashini za Warden-Mechs zinjira zirasa, ariko Goliath ikoresha igituza cyayo cy'urutare ikabakingira amasasu! Ku iteme rya gari ya moshi y'ubutabazi, Goliath ivumbura ko imbere harimo umutego w'imashini (119x Trap). | English: Goliath steps in front of Kivu, deflecting plasma fire off its stone carapace! Reaching the evacuation tram, Goliath smells an ambush and rips the roof off—exposing a squad of Warden-Mechs waiting inside (119x Trap).",
+      act3: "ACT 3 (22:00–37:00) | Kinyarwanda: Mu cyumba kisohoka, Goliath imenagura imashini 5 za Warden-Mechs, ikanaterura urugi rw'icyuma rwa toni 50 ku mugongo wayo kugira ngo imodoka ya Soren na Kivu isohoke! | English: Cornered in the Mountain Hangar, Goliath smashes five heavy Warden-Mechs into scrap and braces its 15-foot stone back under the falling 50-ton titanium blast door so Soren and Kivu can drive their armored crawler out!",
+      act4: "ACT 4 (37:00–37:30 — Part 2 Hook) | Kinyarwanda: Bageze hanze ku musozi, Goliath irekura urumuri rw'ubururu—mu kabande hagaragara ibindi byogajuru 3 bya bagenzi bayo bitangiye kwaka! | English: Outside on the snowy ridge, Goliath pulses with turquoise light—and three buried alien pods across the valley awaken."
+    },
+    synopsisEN: "Trapped inside a secret mountain bioweapons facility during a ruthless corporate purge, a cybernetic mechanic and a young caretaker make a desperate gamble: cut the chains of 'Subject Goliath,' a captured 15-foot obsidian-armored Alien Titan. Watch this 4K Monster Movie & Sci Fi Action Movie by SILA CINEMA.",
+    synopsisRW: "Bafungiwe mu kigo cy'ibanga aho imashini za sosiyete zirimo kurimbura abakozi bose, Soren na Kivu baca iminyururu y'igihangange cya Alien cy'ibuye (Goliath). Reba uko icyo gihangange gihinduka ingabo yabo muri iyi Filime Nyarwanda Yuzuye muri 4K.",
+    chapters: [
+      "00:00 — Chapter 1: Purge Protocol in Vault 09 / Igihangange cy'Urutare",
+      "04:35 — Chapter 2: Cutting Goliath's Chains [Mid-Roll Ad 1 @ 04:30]",
+      "09:05 — Chapter 3: Shield of Living Obsidian [Mid-Roll Ad 2 @ 09:00]",
+      "13:50 — Chapter 4: The Evacuation Tram Trap [Mid-Roll Ad 3 @ 13:45]",
+      "18:25 — Chapter 5: Clash in the Ore Foundry [Mid-Roll Ad 4 @ 18:20]",
+      "23:05 — Chapter 6: Five Mechs vs One Titan [Mid-Roll Ad 5 @ 23:00]",
+      "27:55 — Chapter 7: Holding the 50-Ton Blast Door [Mid-Roll Ad 6 @ 27:50]",
+      "34:45 — Chapter 8: Pods Under the Snow (Part 2 Hook)"
+    ],
+    thumbnails: [
+      "THUMBNAIL A (96/100 Chain-Cutting Hook): Caretaker Kivu using a glowing green laser-cutter to sever a thick steel chain on the wrist of a 15-foot obsidian Alien Titan with glowing turquoise eyes. TEXT: 'THEY CUT HIS CHAINS'",
+      "THUMBNAIL B (50-Ton Door Feat): The 15ft stone Alien Goliath holding up a massive 50-ton steel blast door on its glowing turquoise back while sparks rain down. TEXT: 'UNSTOPPABLE TITAN'",
+      "THUMBNAIL C (Shielding the Humans): Goliath crouched protectively over Kivu and Soren, blocking orange plasma fire from three white corporate mechs. TEXT: 'HIS TURN NOW'"
+    ],
+    pinnedComment: "🪨 Urutare (Goliath) rwateruye urugi rwa toni 50 ngo rubakize! Andika \"GOLIATH PART 2\" muri comments niba ushaka kubona uko bizagenda ubwo bagenzi be bakangutse!\n⚡ Never hurt the humans who cut your chains! Comment \"GOLIATH PART 2\" below for Part 2! (English & French [CC] Subtitles Ready!)",
+    tags: "monster movie, sci fi action movie, ai movie, ai film, english movie, ai movies, full movie english, full ai movie, sci fi movies, survival movie, alien movie, full sci fi movie, sila cinema, igihangange cy'urutare, project goliath",
+    hashtags: "#MonsterMovie #SciFiActionMovie #AIMovie #AIFilm #AlienMovie #SILACINEMA"
+  },
+  {
+    releaseOrder: 6,
+    filmId: "FILM 01",
+    codeName: "IGIKOKO CYAHIGWAGA",
+    vidiqScoreRW: 90,
+    vidiqScoreEN: 91,
+    conceptStatus: "✅ STRONG (Release #6)",
+    outlierRef: "336x RAKU-2 (2.9M views) + 148x Blizzard Creature + 258x Lumz",
+    runtime: "38:00",
+    rwTitle: "IGIKOKO CYAHIGWAGA: Betrayed by Poachers, He Saved the Beast They Hunted | Full AI Movie",
+    enTitle: "Betrayed by Poachers, He Saved the Beast They Hunted | Full Sci Fi Movie (4K) | AI Film",
+    frTitle: "TRAHI PAR LES CHASSEURS : Il Sauve la Bête Qu'il Devait Tuer | Full AI Movie (4K) Sci-Fi",
+    lessTalkRule: "Lone Human Tracker + Non-Verbal Alien Apex Beast in Sub-Zero Canyon: Kaelen is the only human survivor alongside the Frost-Maw while stalking armed mercenaries; he only whispers 2–5 Kinyarwanda words to calm or direct the beast ('Tuza, nshuti...', 'Guma hano', 'Bari imbere').",
+    characters: [
+      { id: "CHAR_01", name: "KAELEN (Betrayed Off-World Tracker)", dna: "38-year-old game tracker. Dark weathered skin, silver-flecked beard, claw-scar across left cheek, wearing a torn charcoal thermal camo-cloak over battered titanium chest-plates, carrying a plasma-torch." },
+      { id: "CHAR_02", name: "URUBURA / THE FROST-MAW (Wounded 12ft Apex Alien Beast)", dna: "Six-legged quadrupedal glacier-canyon apex beast with translucent ice-blue chitin armor over silver thermal fur, four glowing amber eyes, and a mercenary shock-harpoon impaling its shoulder." },
+      { id: "CHAR_03", name: "VANGUARD POACHER SQUAD (Primary Lethal Threat)", dna: "Three ruthless corporate bio-poachers in matte-black thermal exo-suits armed with electrifying net-launchers and plasma repeaters." },
+      { id: "CHAR_04", name: "RIGGED EXTRACTION BEACON (Secondary Threat / Trap)", dna: "The canyon extraction pad has been wired with proximity cryo-mines by the poachers to eliminate Kaelen if he survived the fall (119x Twist)." }
+    ],
+    zones: [
+      "ZONE_01 — The Basalt Ice-Canyon Floor: Towering black rock walls coated in blue glacier ice and drifting snow-fog.",
+      "ZONE_02 — The Geothermal Steam Cave: Dark rock shelter lit by glowing orange mineral vents where Kaelen removes the harpoon.",
+      "ZONE_03 — The Crashed Drop-Pod Ravine: Smoking titanium wreckage suspended across a narrow ice chasm.",
+      "ZONE_04 — The Poacher Laser-Perimeter Camp: Floodlit steel cargo cages surrounded by red tripwire beacons.",
+      "ZONE_05 — The Extraction Ridge Landing Pad: High rocky plateau buffeted by blizzard winds and VTOL thruster wash."
+    ],
+    acts: {
+      act1: "ACT 1 (00:00–09:00) | Kinyarwanda: Umuhigi Kaelen yanga kurasa igikoko cya Frost-Maw cyakomeretse. Abashimusi bakorana baramugambanira bakamuta mu manga. Mu buvumo, Kaelen akura icumu ry'amashanyarazi mu rutugu rw'icyo gikoko. | English: Tracker Kaelen refuses to let corporate poachers slaughter a wounded 12-foot Frost-Maw. The mercs betray Kaelen and throw him into a canyon crevasse. Finding the beast in a steam cave, Kaelen cuts the shock-harpoon from its shoulder.",
+      act2: "ACT 2 (09:00–22:30) | Kinyarwanda: Kaelen agera ku cyuma cy'ubutabazi agasanga abashimusi bagiteze ibisasu (119x Trap). Ubwo bamugose ku rutare, igikoko cya Frost-Maw kigaruka kumurwanirira! | English: Hiking to the extraction beacon, Kaelen discovers the poachers rigged it with proximity mines (119x Trap). Pinned down on an ice ledge by poacher drones, the 12-foot Frost-Maw leaps from the mist to shield him!",
+      act3: "ACT 3 (22:30–37:30) | Kinyarwanda: Kaelen na Frost-Maw bafatanya urugamba bakamenagura imyenda y'ibyuma y'abashimusi, bagafata ubwato bwabo bwa VTOL! Bombi bararokoka! | English: Hunting as a pack through the blizzard, Kaelen and the Frost-Maw dismantle the poacher squad in a storm of shattering exo-armor and sparks, commandeering their VTOL transport!",
+      act4: "ACT 4 (37:30–38:00 — Part 2 Hook) | Kinyarwanda: Kuri mudasobwa y'ubwato, Kaelen abona andi mato 12 y'abashimusi amanuka ku cyobo kinini izo nyamaswa zibamo! | English: Inside the VTOL, the holo-map reveals 12 more poacher ships descending on the valley's main breeding crater."
+    },
+    synopsisEN: "Betrayed by ruthless corporate bio-poachers and left for dead in a sub-zero canyon, a lone tracker cuts a shock-harpoon out of the 12-foot alien apex beast he was hired to kill. When the extraction beacon turns into a minefield trap, man and monster unite to hunt the hunters. Watch this 4K Full AI Movie & Full Sci Fi Movie by SILA CINEMA.",
+    synopsisRW: "Nyuma yo kugambanirwa n'abashimusi agasigara mu kabande k'urubura, umuhigi Kaelen afata icyemezo cyo kuvura igikoko kinini cya Frost-Maw yari yaje guhiga. Umuntu n'igikoko bafatanya urugamba muri iyi Filime Nyarwanda Yuzuye ya Siyanse muri 4K.",
+    chapters: [
+      "00:00 — Chapter 1: Betrayed in the Ice Canyon / Igikoko Cyahigwaga",
+      "04:40 — Chapter 2: Cutting Out the Harpoon [Mid-Roll Ad 1 @ 04:35]",
+      "09:15 — Chapter 3: The Pact of Silence [Mid-Roll Ad 2 @ 09:10]",
+      "14:05 — Chapter 4: The Rigged Beacon Trap [Mid-Roll Ad 3 @ 14:00]",
+      "18:50 — Chapter 5: Pinned on the Chasm Ledge [Mid-Roll Ad 4 @ 18:45]",
+      "23:25 — Chapter 6: The Frost-Maw Returns [Mid-Roll Ad 5 @ 23:20]",
+      "28:20 — Chapter 7: Hunting the Poachers [Mid-Roll Ad 6 @ 28:15]",
+      "35:00 — Chapter 8: The Poacher Fleet Arrives (Part 2 Hook)"
+    ],
+    thumbnails: [
+      "THUMBNAIL A (Betrayal & Mercy Hook): Scarred tracker Kaelen pulling a glowing red shock-harpoon from the shoulder of a 12ft ice-armored alien beast with 4 glowing amber eyes. TEXT: 'HE SAVED THE BEAST'",
+      "THUMBNAIL B (Apex Protector): The 12ft six-legged Frost-Maw standing over Kaelen on a snowy ridge, snarling at three black-armored corporate poachers. TEXT: 'WRONG PREY'",
+      "THUMBNAIL C (Pack Alliance): Extreme close-up of Kaelen and the alien beast's armored snout side-by-side in the dark watching a red laser beam. TEXT: 'HUNT TOGETHER'"
+    ],
+    pinnedComment: "🔥 Ese wowe wagirira impuhwe igikoko wagombaga guhiga? Andika \"IGIKOKO PART 2\" muri comments niba ushaka kubona uko bazahangana na ya mato 12 y'abashimusi!\n🌍 Betrayed by poachers, he saved the beast they hunted! Comment \"IGIKOKO PART 2\" below for Part 2! (English & French [CC] Subtitles Ready!)",
+    tags: "full ai movie, ai movie, ai film, full sci fi movie, english movie, ai movies, full movie english, monster movie, survival movie, sci fi movies, alien movie, sci fi movie, sila cinema, igikoko cyahigwaga, betrayed by poachers",
+    hashtags: "#FullAIMovie #AIFilm #FullSciFiMovie #MonsterMovie #SurvivalMovie #SILACINEMA"
+  },
+  {
+    releaseOrder: 7,
+    filmId: "FILM 10",
+    codeName: "UBWIRAKABIRI",
+    vidiqScoreRW: 92,
+    vidiqScoreEN: 92,
+    conceptStatus: "✅ GOOD (Release #7)",
+    outlierRef: "13.25x Robot Dog Sci-Fi Mystery + 2M+ Cine Drop",
+    runtime: "37:45",
+    rwTitle: "UBWIRAKABIRI: A Blind Soldier and the Robot Dog He Saved | Post Apocalyptic Movie",
+    enTitle: "A Blind Soldier and the Robot Dog He Saved Cross a Red Eclipse Wasteland | Robot Movie",
+    frTitle: "ÉCLIPSE ROUGE : Un Soldat Aveugle et le Chien-Robot Qu'il a Sauvé | Robot Movie (4K)",
+    lessTalkRule: "Blind Reliance on Audio Cues: Because veteran Dax's ocular visor was shattered by a flash-flare, he must stay dead silent to hear the subtle titanium paw-taps of his Robot Dog (K-99) and avoid the winged Night-Stalkers overhead ('Nyobora, Inkuba...', 'Bageze hejuru').",
+    characters: [
+      { id: "CHAR_01", name: "DAX (Visually Impaired Recon Veteran)", dna: "40-year-old abandoned soldier with a cracked, milky thermal visor over his eyes. Wearing a dusty matte-black tactical desert coat with a shoulder flare-launcher and a steel guide-harness." },
+      { id: "CHAR_02", name: "K-99 INKUBA (600lb Military Cyber-Hound / Robot Dog)", dna: "Massive armored military robot-mastiff with matte-black Kevlar plating, glowing cyan neural conduits along its spine, and titanium jaws. Dax welded its broken leg-strut before the eclipse." },
+      { id: "CHAR_03", name: "ECLIPSE NIGHT-STALKERS (Primary Lethal Threat)", dna: "Photosensitive 9-foot winged xenomorphs that emerge from fissures during the blood-red solar eclipse, repelled only by bright UV light." },
+      { id: "CHAR_04", name: "AUTO-PURGE BUNKER GATE 4 (Secondary Threat / Trap)", dna: "The military evacuation bunker has been switched to automated kill-mode, firing red laser-turrets at any approaching survivor (119x Twist)." }
+    ],
+    zones: [
+      "ZONE_01 — The Blood-Red Eclipse Badlands: Scorched red-rock canyon falling into crimson darkness as three moons block the sun.",
+      "ZONE_02 — The Wrecked APC Shelter: Torn armored transport lit by a single sputtering blue UV flare.",
+      "ZONE_03 — The Bone-Spire Ravine: Narrow rock pass where hundreds of Night-Stalkers roost overhead.",
+      "ZONE_04 — Quarantine Bunker Gate 4 (The Trap): Brutalist concrete wall with automated red laser-turrets.",
+      "ZONE_05 — The Solar-Tower Heli-Pad: High glass-and-steel solar collector tower with stored UV floodlights."
+    ],
+    acts: {
+      act1: "ACT 1 (00:00–09:00) | Kinyarwanda: Ubwo ubwirakabiri butukura buzanye umwijima n'ibikoko byo mu kirere, umusirikare Dax utabona asana ukuguru kw'imbwa y'icyuma (K-99 Inkuba) yatawe n'igisirikare. Imbwa ihinduka amaso ye! | English: As a blood-red solar eclipse plunges the wasteland into darkness, blinded soldier Dax welds the broken leg of K-99, a 600-pound military Robot Dog abandoned by evacuating troops. Linked by a harness, K-99 becomes his eyes.",
+      act2: "ACT 2 (09:00–22:15) | Kinyarwanda: K-99 iyobora Dax kugeza kuri Bunker 4, ariko imbwa imukurura inyuma ubwo imbunda za Bunker zitangiye kurasa buri muntu wese uhageze (119x Trap)! | English: Guided by K-99 through the Bone-Spire Ravine, they reach Evacuation Bunker 4—only for K-99 to yank Dax behind cover as the bunker's automated purge-turrets shred a barrel in front of them (119x Trap Twist).",
+      act3: "ACT 3 (22:15–37:15) | Kinyarwanda: Bahungira mu munara w'izuba (Solar Tower). Ubwo itara rya nyuma rizimye, K-99 irwana n'ibikoko 3 mu mwijima ikanafasha Dax gucana amatara manini ya UV wirukana ibikoko byose! | English: Climbing the Solar-Tower as their last UV flare dies, three Night-Stalkers dive at Dax! K-99 intercepts them mid-air with titanium jaws while dragging Dax's hand onto the master switch—flooding the tower in blinding UV light!",
+      act4: "ACT 4 (37:15–37:45 — Part 2 Hook) | Kinyarwanda: Bari mu bwato buzamuka, Dax abona igicucu cy'ubwirakabiri bwa kabiri bwuzuye hejuru y'umurwa mukuru! | English: Lifting off in the tower shuttle, a second, massive eclipse shadow falls over the capital city on the horizon."
+    },
+    synopsisEN: "Blinded during a planetary evacuation as a blood-red solar eclipse unleashes winged night-predators, a lone soldier relies on the 600-pound military Robot Dog whose broken leg he welded back together. Watch this emotional, high-stakes 4K Robot Movie & Post Apocalyptic Movie by SILA CINEMA.",
+    synopsisRW: "Ubwo ubwirakabiri butukura buzanye umwijima n'ibikoko byo mu kirere, umusirikare Dax utabona neza ayoborwa n'imbwa nini y'ikoranabuhanga (K-99 Inkuba) yakijije ukuguru. Reba ubu bucuti budasanzwe muri iyi Filime Nyarwanda Yuzuye muri 4K.",
+    chapters: [
+      "00:00 — Chapter 1: The Blood Eclipse Begins / Ubwirakabiri Butukura",
+      "04:35 — Chapter 2: Welding K-99's Leg [Mid-Roll Ad 1 @ 04:30]",
+      "09:05 — Chapter 3: My Eyes in the Dark [Mid-Roll Ad 2 @ 09:00]",
+      "13:50 — Chapter 4: The Bunker Turret Trap [Mid-Roll Ad 3 @ 13:45]",
+      "18:25 — Chapter 5: The Last UV Flare Dies [Mid-Roll Ad 4 @ 18:20]",
+      "23:05 — Chapter 6: K-99 vs The Night-Swarm [Mid-Roll Ad 5 @ 23:00]",
+      "27:50 — Chapter 7: Igniting the Solar Tower [Mid-Roll Ad 6 @ 27:45]",
+      "35:00 — Chapter 8: Eclipse Over the Capital (Part 2 Hook)"
+    ],
+    thumbnails: [
+      "THUMBNAIL A (13.25x Robot Dog Hook): Blinded soldier Dax in a cracked visor holding the steel harness of a massive 600lb black-and-cyan military Robot Dog (K-99) under a blood-red solar eclipse. TEXT: 'HIS ONLY EYES'",
+      "THUMBNAIL B (UV Light Circle): K-99 baring glowing titanium fangs inside a tiny circle of blue UV flare-light while winged red-eyed monsters circle in the dark. TEXT: 'GOOD BOY K-99'",
+      "THUMBNAIL C (Welding Mercy): Dax welding the broken cybernetic leg of the giant Robot Dog inside a dark bunker as red eclipse shadows creep in. TEXT: 'HE SAVED THE DOG'"
+    ],
+    pinnedComment: "🐕 K-99 'Inkuba' ni yo mbwa y'intwari kurusha izindi zose! Andika \"UBWIRAKABIRI PART 2\" muri comments niba ushaka Igice cya 2!\n🌑 A blind soldier and the Robot Dog he saved! Comment \"UBWIRAKABIRI PART 2\" below for Part 2! (English & French [CC] Subtitles Included!)",
+    tags: "robot movie, post apocalyptic movie, ai movie, ai film, english movie, ai movies, full movie english, full ai movie, sci fi movies, survival movie, full sci fi movie, sci fi movie, sila cinema, ubwirakabiri, robot dog movie",
+    hashtags: "#RobotMovie #PostApocalypticMovie #AIMovie #AIFilm #SurvivalMovie #SILACINEMA"
+  },
+  {
+    releaseOrder: 8,
+    filmId: "FILM 02",
+    codeName: "PLANET 9",
+    vidiqScoreRW: 95,
+    vidiqScoreEN: 97,
+    conceptStatus: "✅ GOOD (97/100 EN • Release #8)",
+    outlierRef: "66.10x TransformX Betrayal Alliance + 21x Planet 9 (2.9M views)",
+    runtime: "39:00",
+    rwTitle: "PLANET 9: Igitero cya Aliens | Full Sci Fi Movie in English & Alien Movie (4K) | AI Film",
+    enTitle: "A Human and His Alien Enemy Must Survive Together | Full Sci Fi Movie (4K) | Alien Movie",
+    frTitle: "PLANÈTE 9 : Un Humain et Son Ennemi Alien Doivent Survivre Ensemble | Alien Movie (4K)",
+    lessTalkRule: "Total Species Language Barrier: Human pilot Rex and the 9-foot Alien Vanguard warrior (Intare) cannot speak each other's language; they must communicate via hand gestures, pointing, and 2–4 word Kinyarwanda nouns ('Reka tugende', 'Mpereza ukuboko', 'Ni umutego!').",
+    characters: [
+      { id: "CHAR_01", name: "CAPT. REX VANE (Crashed Human Recon Pilot)", dna: "40-year-old recon pilot. Scarred brow, wearing a scorched matte-grey titanium flight exo-suit with analog pressure gauges and a kinetic coil-pistol." },
+      { id: "CHAR_02", name: "INTARE / THE EXILED VANGUARD (Betrayed 9ft Alien Warrior)", dna: "Bipedal bronze-and-obsidian armored alien commander with a broken left horn, glowing golden eyes, and a blue plasma-glaive. Betrayed by his fleet and pinned under a boulder until Rex frees him." },
+      { id: "CHAR_03", name: "HARVESTER SEEKER-HOUNDS (Primary Lethal Threat)", dna: "Faceless four-legged chrome-and-violet biomechanical alien hunters." },
+      { id: "CHAR_04", name: "MONOLITH HOLOGRAM TRAP (Secondary Threat / Trap)", dna: "A black alien spire projecting a fake human rescue ship hologram to herd survivors into an abduction beam (119x Twist)." }
+    ],
+    zones: [
+      "ZONE_01 — Planet 9 Basalt Crater: Blue-grey rocky wasteland under a colossal ringed gas giant in the sky.",
+      "ZONE_02 — Inside the Ancient Monolith Tunnel: Geometric black-stone corridors lit by pulsing amber alien glyphs.",
+      "ZONE_03 — The EMP Ship Graveyard: Shattered human and alien fighters half-buried in volcanic ash.",
+      "ZONE_04 — The Fake Distress Beacon Plaza: Open stone courtyard beneath a hovering violet Harvester beam.",
+      "ZONE_05 — The Orbital Interceptor Hangar: Subterranean alien launch bay housing a twin-engine scout craft."
+    ],
+    acts: {
+      act1: "ACT 1 (00:00–09:30) | Kinyarwanda: Umupilote Rex agwa kuri Planet 9, agasanga umurwanyi munini wa Alien (Intare) yagwiriwe n'urutare amaze kugambanirwa na bagenzi be. Rex akoresha imigozi akamukuraho ibuye! | English: Shot down on Planet 9, human pilot Rex finds a 9-foot Alien Vanguard warrior pinned under a collapsed monolith pillar, betrayed by his own fleet. Rex uses his suit winch to free his former enemy so both can survive.",
+      act2: "ACT 2 (09:30–23:00) | Kinyarwanda: Rex abona ubwato bw'abantu muri Plaza agashaka kwirukayo, ariko Intare imufata ukuboko ikajugunyamo ibuye—hagaragara ko ari hologram y'umutego (119x Trap)! | English: Spotting a Colonial Rescue Ship in the plaza, Rex sprints toward it—until the Alien Warrior grabs his shoulder and hurls a spear through the ship, revealing a holographic Harvester Abduction Trap (119x Twist)!",
+      act3: "ACT 3 (23:00–38:30) | Kinyarwanda: Mu cyumba cy'indege, Intare irwana na Commander wayigambaniye ikanamutsinda, mu gihe Rex atwara ubwato bakazamuka mu kirere bari kumwe nk'abavandimwe! | English: Ambushed in the Interceptor Hangar by the Harvester Overlord, the Exiled Alien Warrior duels his former commander in a storm of blue plasma while Rex hot-wires the scout ship, pulling his alien brother aboard as they blast into orbit!",
+      act4: "ACT 4 (38:30–39:00 — Part 2 Hook) | Kinyarwanda: Mu kirere, Intare yerekana kuri karita ko icyogajuru nyamukuru cya Aliens cyerekeje ku Isi, ikereka Rex aho intege nke zacyo ziri! | English: In orbit, the Alien Warrior projects a star-map showing the Harvester Mothership heading toward Earth—and points directly at its weak spot."
+    },
+    synopsisEN: "Shot down on Planet 9, a human pilot and a betrayed 9-foot Alien warrior who don't share a language must forge an impossible brotherhood to survive the Harvester Swarm. Watch this 97/100 vidIQ-rated Full Sci Fi Movie & Alien Movie in 4K by SILA CINEMA.",
+    synopsisRW: "Nyuma yo kugwa kuri Planet 9, umupilote w'umuntu n'umurwanyi munini wa Alien watawe na bagenzi be bafatanya urugamba nubwo badahuje ururimi. Reba iyi Filime Nyarwanda Yuzuye ya Siyanse muri 4K kuri SILA CINEMA.",
+    chapters: [
+      "00:00 — Chapter 1: Shot Down on Planet 9 / Igitero cya Aliens",
+      "04:50 — Chapter 2: Enemy Under the Stone [Mid-Roll Ad 1 @ 04:45]",
+      "09:35 — Chapter 3: Two Species, One Fight [Mid-Roll Ad 2 @ 09:30]",
+      "14:25 — Chapter 4: The Hologram Ship Trap [Mid-Roll Ad 3 @ 14:20]",
+      "19:05 — Chapter 5: Ambush in the Ash Graveyard [Mid-Roll Ad 4 @ 19:00]",
+      "23:50 — Chapter 6: Duel with the Overlord [Mid-Roll Ad 5 @ 23:45]",
+      "28:35 — Chapter 7: Brothers in Orbit [Mid-Roll Ad 6 @ 28:30]",
+      "36:00 — Chapter 8: Target: The Mothership (Part 2 Hook)"
+    ],
+    thumbnails: [
+      "THUMBNAIL A (97/100 Enemy Alliance Hook): Human pilot Rex and the scarred 9ft bronze-armored horned Alien Warrior standing back-to-back with weapons drawn under a giant ringed planet. TEXT: 'ENEMY OR ALLY?'",
+      "THUMBNAIL B (Cliff Rescue): The 9ft Alien Warrior extending a massive clawed hand to pull the human pilot up from a fiery chasm edge. TEXT: 'SURVIVE TOGETHER'",
+      "THUMBNAIL C (Hologram Trap): The Alien Warrior grabbing Rex's shoulder to stop him from stepping into a glitching green hologram of a rescue ship. TEXT: 'DON'T STEP IN'"
+    ],
+    pinnedComment: "👽 Umuntu na Alien bafatanyije urugamba kuri Planet 9! Andika \"PLANET 9 PART 2\" muri comments niba ushaka kubona uko bazajya gusenya icyogajuru nyamukuru cya Aliens!\n🪐 A human and his alien enemy united against the invasion! Comment \"PLANET 9 PART 2\" below for Part 2! (English & French [CC] Subtitles Included!)",
+    tags: "alien movie, full sci fi movie, ai film, ai movie, english movie, ai movies, full movie english, full ai movie, sci fi movies, survival movie, monster movie, sci fi movie, sila cinema, planet 9, igitero cya aliens",
+    hashtags: "#AlienMovie #FullSciFiMovie #AIFilm #AIMovie #SciFiMovies #SILACINEMA"
+  },
+  {
+    releaseOrder: 9,
+    filmId: "FILM 08",
+    codeName: "MUNSI Y'INYANJA",
+    vidiqScoreRW: 95,
+    vidiqScoreEN: 88,
+    conceptStatus: "✅ GOOD (Spaced 8 Videos After Film 05!)",
+    outlierRef: "119x Deep Trench Trap + 258x Mother Leviathan Payoff",
+    runtime: "38:30",
+    rwTitle: "MUNSI Y'INYANJA: Trench 11 | Sci Fi Thriller & Monster Movie (4K) | Full AI Movie",
+    enTitle: "11,200m Down, Two Brothers Freed a Baby Leviathan | Monster Movie & Sci Fi Thriller",
+    frTitle: "À 11 200M DE PROFONDEUR : Deux Frères Libèrent un Bébé Léviathan | Monster Movie (4K)",
+    lessTalkRule: "7% Heliox Reserve + 4.5x Underwater Sound Conduction: At 11,200 meters depth, every spoken word burns precious oxygen, and sound travels 4.5x faster through water to attract blind hull-crushing Arachnid-Crabs ('Zigama umwuka...', 'Ntukome ku kirahuri').",
+    characters: [
+      { id: "CHAR_01", name: "VIKTOR (Chief Saturation Welder)", dna: "42-year-old deep-trench diver in a heavy yellow-and-titanium atmospheric diving exo-suit (ADS-9) with dual shoulder floodlights and hydraulic cable-cutter." },
+      { id: "CHAR_02A", name: "DAMON (Hydro-Acoustics Diver — Brother)", dna: "35-year-old brother in a silver-and-cyan pressurized suit carrying a green sonar-scanner." },
+      { id: "CHAR_02B", name: "THE ABYSSAL LEVIATHAN (45ft Armored Deep-Sea Titan)", dna: "Bioluminescent cyan-and-black armored mosasaur-leviathan with four glowing eyes whose tangled juvenile calf Viktor and Damon cut free from drilling cables in Act 1." },
+      { id: "CHAR_03", name: "HADAL ARACHNID-CRABS (Primary Lethal Threat)", dna: "Blind 8-foot white deep-trench crustacean-spiders with tungsten pincers that crush titanium airlocks." }
+    ],
+    zones: [
+      "ZONE_01 — 11,200m Hydrothermal Drill-Head: Boiling black-smoker vents and cyan floodlights on the pitch-black ocean floor.",
+      "ZONE_02 — Flooding Corridor B-4: Tilting steel hallway with cracking acrylic viewports under 1,100 atmospheres of pressure.",
+      "ZONE_03 — The Moon-Pool Diving Bay: Open pool of black ocean water inside the pressurized rig.",
+      "ZONE_04 — The External Umbilical Catwalk: Grated walkway on the outside of the rig in abyssal darkness.",
+      "ZONE_05 — The Escape Pod Silo: Vertical launch tube tangled in collapsed steel crane cables."
+    ],
+    acts: {
+      act1: "ACT 1 (00:00–09:15) | Kinyarwanda: Munsi y'inyanja kuri metero 11,200, abavandimwe Viktor na Damon basohoka hanze bagaca imigozi yari yafashe akana ka Leviathan. Nyina wako wa metero 15 arareba akagenda. | English: Trapped at 11,200 meters depth on Rig Trench 11, brothers Viktor and Damon risk their air to cut a baby bioluminescent Leviathan free from steel cables. Its 45-foot Mother Leviathan locks eyes with them before vanishing into the dark.",
+      act2: "ACT 2 (09:15–22:30) | Kinyarwanda: Ubwato buto bw'ubutabazi buramanuka, ariko Damon abona ko nta myanya y'abantu irimo—ni igisasu cya sosiyete kigiye guturika mu minota 12 (119x Trap)! | English: An automated surface sub docks at the rig, but Damon's sonar scanner reveals it has no seats—it's a corporate Scuttle-Sub carrying a seismic bomb set to detonate in 12 minutes to bury the illegal drill site (119x Trap).",
+      act3: "ACT 3 (22:30–38:00) | Kinyarwanda: Binjira mu bwato bwo guhunga ariko imigozi irabufata kandi Arachnid-Crabs zirimo kumenagura ikirahuri! Mu masegonda ya nyuma, ya Mother Leviathan iraza ikamenagura za crabs ikanaca imigozi! | English: Inside the Escape Pod, a fallen crane cable snags the clamp while three giant Arachnid-Crabs crack the viewport glass! With 30 seconds left, the 45-foot Mother Leviathan rockets out of the abyss, crushing the crabs and ripping the cable free!",
+      act4: "ACT 4 (38:00–38:30 — Part 2 Hook) | Kinyarwanda: Bageze hejuru ku nyanja, sonar yerekana ko cya gisasu cyafunguye ikindi cyobo kinini munsi y'isi kirimo ibikoko 50 bizamuka! | English: On the surface, Damon's sonar shows the seismic blast cracked open a deeper trench cavern—and 50 giant sonar signatures are rising."
+    },
+    synopsisEN: "Trapped 11,200 meters deep on the ocean floor with 7% oxygen, two saturation diver brothers risk their lives to free a baby Leviathan from steel cables. When their corporate rescue sub turns out to be a ticking seismic bomb, only the 45-foot Mother Leviathan can break their escape pod free. Watch TRENCH 11 in 4K by SILA CINEMA.",
+    synopsisRW: "Bafungiwe munsi y'inyanja kuri metero 11,200 aho umwuka ushize, abavandimwe babiri bakiza akana ka Leviathan. Ubwo ubwato bw'ubutabazi buhindutse igisasu, nyina wa Leviathan wa metero 15 ni we ubagarukira muri iyi Filime Nyarwanda Yuzuye muri 4K.",
+    chapters: [
+      "00:00 — Chapter 1: 11,200 Meters Below / Munsi y'Inyanja",
+      "04:40 — Chapter 2: Freeing the Baby Leviathan [Mid-Roll Ad 1 @ 04:35]",
+      "09:20 — Chapter 3: 7% Heliox Reserve [Mid-Roll Ad 2 @ 09:15]",
+      "14:05 — Chapter 4: The Rescue Sub is a Bomb [Mid-Roll Ad 3 @ 14:00]",
+      "18:35 — Chapter 5: Claws in the Moon-Pool [Mid-Roll Ad 4 @ 18:30]",
+      "23:15 — Chapter 6: Snagged at 1,100 Atmospheres [Mid-Roll Ad 5 @ 23:10]",
+      "28:05 — Chapter 7: Jaws of the Mother Leviathan [Mid-Roll Ad 6 @ 28:00]",
+      "35:15 — Chapter 8: The Deep Trench Opens (Part 2 Hook)"
+    ],
+    thumbnails: [
+      "THUMBNAIL A (Deep-Sea Scale): Diver in a yellow exo-suit pressing his hand against cracked submarine glass while a colossal 45-foot glowing cyan Mother Leviathan presses its 4 glowing eyes outside. TEXT: '11,200M DEEP'",
+      "THUMBNAIL B (Oxygen Panic): Two divers inside a red-lit flooding helmet corridor (O2: 07%) as a giant white blind trench-crab cracks their visor glass. TEXT: 'NO AIR LEFT'",
+      "THUMBNAIL C (Mother's Debt): The 45ft glowing cyan Leviathan clamping its jaws on a giant white crab on top of a yellow escape pod. TEXT: 'IT OWED THEM'"
+    ],
+    pinnedComment: "🌊 Kuri metero 11,200 munsi y'inyanja, ineza yabo ni yo yabakijije! Andika \"INYANJA PART 2\" muri comments niba ushaka Igice cya 2!\n🐋 11,200m down, a Mother Leviathan never forgets her debt! Comment \"INYANJA PART 2\" below for Part 2! (English & French [CC] Subtitles Ready!)",
+    tags: "monster movie, sci fi thriller, full ai movie, ai movie, ai film, english movie, ai movies, full movie english, sci fi movies, survival movie, full sci fi movie, sci fi movie, sila cinema, munsi y'inyanja, trench 11",
+    hashtags: "#MonsterMovie #SciFiThriller #FullAIMovie #AIMovie #AIFilm #SILACINEMA"
+  },
+  {
+    releaseOrder: 10,
+    filmId: "FILM 06",
+    codeName: "KUGARUKA KU ISI",
+    vidiqScoreRW: 92,
+    vidiqScoreEN: 95,
+    conceptStatus: "🚀 UPGRADED WITH #1 OUTLIER (257.52x Match • Release #10)",
+    outlierRef: "257.52x He Returned From Space and Found Humanity Had Disappeared (87.5K views on 2.3K subs)",
+    runtime: "36:45",
+    rwTitle: "KUGARUKA KU ISI: He Returned From Space and Found Humanity Gone | Full AI Movie (4K)",
+    enTitle: "He Returned From Space and Found Humanity Had Disappeared | Full Sci Fi Movie | AI Film",
+    frTitle: "RETOUR SUR TERRE : Il Revient de l'Espace et Trouve l'Humanité Disparue | Full AI Film",
+    lessTalkRule: "Toxic Spore-Ash Atmosphere + Acoustic Harvester Drones: Returning to Earth after 30 years in orbital cryo-sleep, astronaut Marcus finds the air filled with grey neuro-ash requiring a breather-mask, and autonomous Purge-Harvesters lock onto human speech ('Ntuvuge kuri radiyo', 'Bihishe mu gicucu').",
+    characters: [
+      { id: "CHAR_01", name: "MARCUS (Returned Deep-Space Astronaut)", dna: "39-year-old orbital engineer. Zero-G scar on temple, wearing a weathered white-and-gunmetal NASA-punk re-entry suit with an amber breather-visor and plasma wrench." },
+      { id: "CHAR_02", name: "UNIT ARES-4 (Reprogrammed 7ft Combat Android Ally)", dna: "A 7-foot skeletal titanium security android missing its left arm-casing, with a glowing warm-amber optical visor. Marcus removed its corporate slave-bolt aboard the crashing station." },
+      { id: "CHAR_03", name: "EARTH PURGE-HARVESTERS (Primary Lethal Threat)", dna: "Spider-legged chrome hunter-machines patrolling the overgrown, silent ruins of Earth's cities." },
+      { id: "CHAR_04", name: "THE SANCTUARY CITADEL BEACON (Secondary Threat / Trap)", dna: "A government bunker broadcasting an 'All Survivors Welcome' radio loop that is actually an automated Harvester collection trap (119x Twist)." }
+    ],
+    zones: [
+      "ZONE_01 — The Crashed Orbital Capsule Crater: Smoking re-entry pod in the middle of an overgrown, dead silent highway.",
+      "ZONE_02 — The Silent Overgrown Megacity: Vines and grey ash covering thousands of empty cars and skyscrapers.",
+      "ZONE_03 — The Underground Metro Shelter: Dark subway station where Marcus finds clues to where humanity went.",
+      "ZONE_04 — Sanctuary Citadel Gate (The Trap): Floodlit concrete plaza patrolled by Purge-Harvesters.",
+      "ZONE_05 — The Deep-Earth Ark Vault Door: Colossal sealed steel vault hidden beneath a mountain dam."
+    ],
+    acts: {
+      act1: "ACT 1 (00:00–09:00) | Kinyarwanda: Nyuma y'imyaka 30 mu kirere, Marcus amanuka ku Isi ari kumwe na robot y'intambara yakijije (Ares-4)—bagasanga imijyi yose irimo ubusa kandi abantu barazimiye (257.52x Outlier)! | English: Returning to Earth after 30 years in orbital cryo-isolation alongside Ares-4—a damaged 7-foot combat android whose slave-bolt he removed—astronaut Marcus steps out of his capsule to find humanity has completely vanished!",
+      act2: "ACT 2 (09:00–22:00) | Kinyarwanda: Bumva radiyo itabaza kuri Sanctuary Citadel. Bagezeyo, Ares-4 ibona ko nta bantu barimo—ni umutego w'imashini za Purge-Harvesters zifata uwagarutse wese (119x Trap)! | English: Following a looping human radio broadcast to Sanctuary Citadel, Ares-4 scans the gate and stops Marcus—revealing the broadcast is a trap run by spider-legged Purge-Harvesters to capture returning astronauts (119x Twist).",
+      act3: "ACT 3 (22:00–36:15) | Kinyarwanda: Ares-4 irwana n'imashini 4 za Harvesters mu muhanda w'umujyi kugira ngo Marcus afungure ikarita yerekana aho abantu bihishe munsi y'urugomero! Bombi bararokoka! | English: Ambushed by four Purge-Harvesters at the mountain dam, Ares-4 shields Marcus with its titanium body, ripping the machines apart in a storm of sparks while Marcus unlocks the blast-gate to the hidden underground Ark!",
+      act4: "ACT 4 (36:15–36:45 — Part 2 Hook) | Kinyarwanda: Urugi rw'icyuma rurafunguka—imbere hagaragara udusanduku ibihumbi twa cryo abantu bose baryamyemo bategereje ko Marcus abakangura! | English: As the 30-foot Ark vault door swings open, Marcus and Ares-4 look out over a million glowing blue cryo-pods where all of humanity is sleeping."
+    },
+    synopsisEN: "Built on the 257x viral sci-fi mystery phenomenon: after 30 years in deep space, an astronaut crash-lands back on Earth alongside a damaged 7-foot combat android—only to find humanity has disappeared and hunter-machines rule the silent cities. Watch this 4K Full AI Movie & Full Sci Fi Movie by SILA CINEMA.",
+    synopsisRW: "Nyuma y'imyaka 30 mu kirere, umushakashatsi Marcus agaruka ku Isi ari kumwe na robot y'intambara (Ares-4), agasanga abantu bose barazimiye ku Isi! Reba uko bahangana n'imashini zigenzura imijyi muri iyi Filime Nyarwanda Yuzuye muri 4K.",
+    chapters: [
+      "00:00 — Chapter 1: Return to a Silent Earth / Kugaruka ku Isi",
+      "04:35 — Chapter 2: Where Did Humanity Go? [Mid-Roll Ad 1 @ 04:30]",
+      "09:05 — Chapter 3: The Android's Vow [Mid-Roll Ad 2 @ 09:00]",
+      "13:45 — Chapter 4: The Sanctuary Radio Trap [Mid-Roll Ad 3 @ 13:40]",
+      "18:20 — Chapter 5: Hunted Through the Dead City [Mid-Roll Ad 4 @ 18:15]",
+      "22:55 — Chapter 6: Ares-4 vs The Harvesters [Mid-Roll Ad 5 @ 22:50]",
+      "27:35 — Chapter 7: Unlocking the Mountain Dam [Mid-Roll Ad 6 @ 27:30]",
+      "34:15 — Chapter 8: The Million Sleeping Pods (Part 2 Hook)"
+    ],
+    thumbnails: [
+      "THUMBNAIL A (257.52x Outlier Match): Astronaut Marcus and the scarred 7ft titanium android (Ares-4) standing in an overgrown, ruined city street with 'POPULATION: 0' on a broken digital highway sign. TEXT: 'HUMANITY IS GONE'",
+      "THUMBNAIL B (Android Protector): Close-up of Ares-4's glowing amber robotic eye shielding Marcus from a giant chrome spider-mech in a dark subway. TEXT: 'RETURN TO EARTH'",
+      "THUMBNAIL C (The Discovery): Marcus and Ares-4 standing before a massive open vault door revealing thousands of glowing blue cryo-pods in the dark. TEXT: 'WHERE THEY WENT'"
+    ],
+    pinnedComment: "🚀 Marcus yagarutse ku Isi asanga abantu bose barazimiye! Andika \"KUGARUKA PART 2\" muri comments niba ushaka kubona uko azakangura abantu bose bari muri cryo-pods!\n🌍 He returned from space and found humanity had disappeared! Comment \"KUGARUKA PART 2\" below for Part 2! (English & French [CC] Subtitles Ready!)",
+    tags: "full ai movie, full sci fi movie, ai film, ai movie, english movie, ai movies, full movie english, robot movie, sci fi movies, survival movie, post apocalyptic movie, sci fi movie, sila cinema, kugaruka ku isi, he returned from space",
+    hashtags: "#FullAIMovie #FullSciFiMovie #AIFilm #AIMovie #RobotMovie #SILACINEMA"
+  }
+];
+
+const STORAGE_PREFIX = "sila_cinema_produced_";
+let activeFilter = "all";
+let toastTimer = null;
+
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+}
+
+function filmDomId(filmId) {
+  return String(filmId).replace(/[^a-zA-Z0-9_-]/g, "");
+}
+
+function isProduced(filmId) {
+  try { return localStorage.getItem(STORAGE_PREFIX + filmId) === "1"; }
+  catch (_) { return false; }
+}
+
+function setProduced(filmId, value) {
+  try {
+    if (value) localStorage.setItem(STORAGE_PREFIX + filmId, "1");
+    else localStorage.removeItem(STORAGE_PREFIX + filmId);
+  } catch (_) {
+    showToast("Browser storage is unavailable. Progress may not persist.");
+  }
+}
+
+function showToast(message) {
+  const toast = $("#toast");
+  toast.textContent = message || "Copied to clipboard";
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
+}
+
+async function copyText(text, label) {
+  const value = String(text ?? "");
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(value);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = value;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const succeeded = document.execCommand("copy");
+      field.remove();
+      if (!succeeded) throw new Error("Clipboard permission unavailable");
+    }
+    showToast("Copied: " + (label || "content"));
+  } catch (error) {
+    showToast("Could not copy automatically. Select and copy the text manually.");
+  }
+}
+
+function buildFullDescription(f) {
+  return `${f.rwTitle}\n${f.enTitle}\n\n🌍 ENGLISH SYNOPSIS:\n${f.synopsisEN}\n\n🇷🇼 INCAMAKE Y'INKURU (KINYARWANDA):\n${f.synopsisRW}\n\n⏱️ CHAPTERS / IBICE BYA FILIME:\n${f.chapters.join("\n")}\n\n🎬 STUDIO CREDITS:\n• Studio: SILA CINEMA (by SILA PRODUCTIONS)\n• Audio Track: Kinyarwanda Sparse Survival Dialogue ("Less Talk") + Full 4K Surround Foley\n• Subtitles [CC]: English, Français, Kinyarwanda\n\n${f.hashtags}`;
+}
+
+function resolveCopyValue(f, field) {
+  switch (field) {
+    case "rwTitle": return f.rwTitle;
+    case "enTitle": return f.enTitle;
+    case "frTitle": return f.frTitle;
+    case "allCharacters": return f.characters.map(c => `${c.id} — ${c.name}: ${c.dna}`).join("\n");
+    case "allZones": return f.zones.join("\n");
+    case "lessTalkRule": return f.lessTalkRule;
+    case "allActs": return Object.values(f.acts).join("\n\n");
+    case "synopsisEN": return f.synopsisEN;
+    case "synopsisRW": return f.synopsisRW;
+    case "chapters": return f.chapters.join("\n");
+    case "thumbnails": return f.thumbnails.join("\n");
+    case "pinnedComment": return f.pinnedComment;
+    case "tags": return f.tags;
+    case "hashtags": return f.hashtags;
+    case "fullDescription": return buildFullDescription(f);
+    default: return "";
+  }
+}
+
+function copyField(filmId, field, label) {
+  const f = SILA_FILMS.find(item => item.filmId === filmId);
+  if (!f) return;
+  copyText(resolveCopyValue(f, field), `${f.filmId} · ${label || field}`);
+}
+
+function renderSequenceNav() {
+  const nav = $("#seqNav");
+  nav.innerHTML = SILA_FILMS.map((f, index) => `
+    ${index ? '<span class="seq-arrow" aria-hidden="true">→</span>' : ""}
+    <button class="seq-btn" type="button" data-jump="${escapeHTML(f.filmId)}" aria-label="Jump to release ${f.releaseOrder}, ${escapeHTML(f.codeName)}">
+      <b>${String(f.releaseOrder).padStart(2,"0")}</b>
+      <span>${escapeHTML(f.filmId)} · ${f.vidiqScoreEN}/100</span>
+    </button>
+  `).join("");
+}
+
+function renderFilmDetails(f) {
+  const titles = [
+    ["🇷🇼 Default bilingual title", "rwTitle", f.rwTitle, f.vidiqScoreRW],
+    ["🇬🇧 English title", "enTitle", f.enTitle, f.vidiqScoreEN],
+    ["🇫🇷 French title", "frTitle", f.frTitle, null]
+  ];
+  return `
+    <div class="film-details" id="details-${filmDomId(f.filmId)}" hidden>
+      <div class="details-rule"></div>
+
+      <section class="detail-section">
+        <div class="detail-title"><h4>01 · Official vidIQ MAX titles</h4></div>
+        <div class="title-grid">
+          ${titles.map(([label,field,value,score]) => `
+            <div class="title-item">
+              <span class="item-label">${label}${score ? ` · ${score}/100` : ""}</span>
+              <div class="title-copy">${escapeHTML(value)}</div>
+              <span class="char-count">${value.length} characters</span>
+              <div class="copy-row"><button class="copy-btn" type="button" data-copy-field="${field}" data-film="${escapeHTML(f.filmId)}">Copy title</button></div>
+            </div>`).join("")}
+        </div>
+      </section>
+
+      <div class="two-col">
+        <section class="detail-section">
+          <div class="detail-title">
+            <h4>02 · Principal characters · Visual lock DNA</h4>
+            <button class="copy-btn" type="button" data-copy-field="allCharacters" data-film="${escapeHTML(f.filmId)}">Copy all DNA</button>
+          </div>
+          <div class="item-stack">
+            ${f.characters.map(c => `
+              <div class="content-item">
+                <strong>${escapeHTML(c.id)} — ${escapeHTML(c.name)}</strong>
+                <p>${escapeHTML(c.dna)}</p>
+              </div>`).join("")}
+          </div>
+        </section>
+
+        <section class="detail-section">
+          <div class="detail-title">
+            <h4>03 · Five controlled visual zones</h4>
+            <button class="copy-btn" type="button" data-copy-field="allZones" data-film="${escapeHTML(f.filmId)}">Copy all zones</button>
+          </div>
+          <div class="item-stack">
+            ${f.zones.map(z => `<div class="content-item"><p>${escapeHTML(z)}</p></div>`).join("")}
+          </div>
+          <div class="content-item less-talk" style="margin-top:9px;">
+            <div class="detail-title"><h4>04 · Less Talk survival rule</h4><button class="copy-btn" type="button" data-copy-field="lessTalkRule" data-film="${escapeHTML(f.filmId)}">Copy rule</button></div>
+            <p>${escapeHTML(f.lessTalkRule)}</p>
+          </div>
+        </section>
+      </div>
+
+      <section class="detail-section">
+        <div class="detail-title">
+          <h4>05 · Four-act story breakdown · Kinyarwanda + English</h4>
+          <button class="copy-btn" type="button" data-copy-field="allActs" data-film="${escapeHTML(f.filmId)}">Copy four acts</button>
+        </div>
+        <div class="acts-grid">
+          ${Object.entries(f.acts).map(([key,value],index) => `
+            <div class="act-card">
+              <div class="act-head">Act ${index+1}</div>
+              <p>${escapeHTML(value)}</p>
+            </div>`).join("")}
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <div class="detail-title"><h4>06 · Ready-to-paste YouTube description</h4><button class="copy-btn" type="button" data-copy-field="fullDescription" data-film="${escapeHTML(f.filmId)}">Copy full description</button></div>
+        <div class="synopsis-grid">
+          <div class="content-item">
+            <span class="item-label">English synopsis</span>
+            <p>${escapeHTML(f.synopsisEN)}</p>
+            <div class="copy-row"><button class="copy-btn" type="button" data-copy-field="synopsisEN" data-film="${escapeHTML(f.filmId)}">Copy English</button></div>
+          </div>
+          <div class="content-item">
+            <span class="item-label">🇷🇼 Incamake y'inkuru · Kinyarwanda</span>
+            <p>${escapeHTML(f.synopsisRW)}</p>
+            <div class="copy-row"><button class="copy-btn" type="button" data-copy-field="synopsisRW" data-film="${escapeHTML(f.filmId)}">Copy Kinyarwanda</button></div>
+          </div>
+        </div>
+        <div class="detail-title" style="margin-top:15px;"><h4>07 · Eight chapters + six mid-roll slots</h4><button class="copy-btn" type="button" data-copy-field="chapters" data-film="${escapeHTML(f.filmId)}">Copy chapters</button></div>
+        <div class="chapter-list">${f.chapters.map(ch => `<div class="chapter-row">${escapeHTML(ch)}</div>`).join("")}</div>
+        <pre class="description-box" style="margin-top:13px;">${escapeHTML(buildFullDescription(f))}</pre>
+      </section>
+
+      <section class="detail-section">
+        <div class="detail-title"><h4>08 · Three thumbnail briefs · A / B / C</h4><button class="copy-btn" type="button" data-copy-field="thumbnails" data-film="${escapeHTML(f.filmId)}">Copy all briefs</button></div>
+        <div class="thumb-grid">
+          ${f.thumbnails.map((t,index) => `<div class="thumb-card"><b>THUMBNAIL ${String.fromCharCode(65+index)}</b><p>${escapeHTML(t)}</p></div>`).join("")}
+        </div>
+      </section>
+
+      <div class="two-col">
+        <section class="detail-section">
+          <div class="detail-title"><h4>Bilingual pinned comment</h4><button class="copy-btn" type="button" data-copy-field="pinnedComment" data-film="${escapeHTML(f.filmId)}">Copy comment</button></div>
+          <div class="pin-box"><p>${escapeHTML(f.pinnedComment)}</p></div>
+        </section>
+        <section class="detail-section">
+          <div class="detail-title"><h4>Checked vidIQ MAX tag stack · ${f.tags.length} characters</h4><button class="copy-btn" type="button" data-copy-field="tags" data-film="${escapeHTML(f.filmId)}">Copy tags</button></div>
+          <div class="tag-box">${escapeHTML(f.tags)}</div>
+          <div class="detail-title" style="margin-top:14px;"><h4>Hashtags</h4><button class="copy-btn" type="button" data-copy-field="hashtags" data-film="${escapeHTML(f.filmId)}">Copy hashtags</button></div>
+          <div class="tag-box">${escapeHTML(f.hashtags)}</div>
+        </section>
+      </div>
+    </div>`;
+}
+
+function renderVault() {
+  const query = ($("#searchInput").value || "").trim().toLowerCase();
+  const allDone = SILA_FILMS.filter(f => isProduced(f.filmId)).length;
+  const filtered = SILA_FILMS.filter(f => {
+    const done = isProduced(f.filmId);
+    const filterMatch = activeFilter === "all" || (activeFilter === "done" ? done : !done);
+    return filterMatch && JSON.stringify(f).toLowerCase().includes(query);
+  });
+
+  $("#countAll").textContent = `(${SILA_FILMS.length})`;
+  $("#countDone").textContent = `(${allDone})`;
+  $("#countPending").textContent = `(${SILA_FILMS.length-allDone})`;
+  $("#prodCount").textContent = `${allDone} / ${SILA_FILMS.length}`;
+  $("#vaultCount").textContent = `${filtered.length} FILM${filtered.length === 1 ? "" : "S"} · ${activeFilter === "all" ? "RELEASE ORDER" : activeFilter === "done" ? "PRODUCED" : "NOT PRODUCED"}`;
+  $("#progressFill").style.width = `${(allDone / SILA_FILMS.length) * 100}%`;
+
+  if (!filtered.length) {
+    $("#filmGrid").innerHTML = `<div class="empty-state"><strong>No matching films</strong>Try another search term or switch the film filter.</div>`;
+    return;
+  }
+
+  $("#filmGrid").innerHTML = filtered.map(f => {
+    const done = isProduced(f.filmId);
+    const id = filmDomId(f.filmId);
+    return `
+      <article class="film-card ${done ? "completed" : ""}" id="card-${id}">
+        <div class="film-card-main">
+          <div class="film-number"><strong>${String(f.releaseOrder).padStart(2,"0")}</strong><span>Release</span></div>
+          <div class="film-overview">
+            <div class="film-badges">
+              <span class="badge badge-release">${escapeHTML(f.filmId)}</span>
+              <span class="badge badge-score">VIDIQ ${f.vidiqScoreRW} RW / ${f.vidiqScoreEN} EN</span>
+              <span class="badge badge-runtime">${escapeHTML(f.runtime)}</span>
+              ${done ? '<span class="badge badge-done">✓ Produced & locked</span>' : ""}
+            </div>
+            <h3 class="film-title">${escapeHTML(f.codeName)}</h3>
+            <p class="film-code">${escapeHTML(f.conceptStatus)}</p>
+            <p class="film-excerpt">${escapeHTML(f.synopsisEN)}</p>
+            <div class="film-outlier"><b>OUTLIER MATCH · </b>${escapeHTML(f.outlierRef)}</div>
+          </div>
+          <div class="film-actions">
+            <button class="action-btn open" type="button" data-action="toggle-details" data-film="${escapeHTML(f.filmId)}" aria-expanded="false" aria-controls="details-${id}">＋ Open film file</button>
+            <button class="action-btn ${done ? "done" : ""}" type="button" data-action="toggle-produced" data-film="${escapeHTML(f.filmId)}">${done ? "✓ Produced & locked" : "Mark as produced"}</button>
+          </div>
+        </div>
+        ${renderFilmDetails(f)}
+      </article>`;
+  }).join("");
+}
+
+function updateHeroStats() {
+  $("#statFilms").textContent = SILA_FILMS.length;
+  $("#statChapters").textContent = SILA_FILMS.reduce((sum,f) => sum + f.chapters.length,0);
+  $("#statZones").textContent = SILA_FILMS.reduce((sum,f) => sum + f.zones.length,0);
+  $("#statThumbs").textContent = SILA_FILMS.reduce((sum,f) => sum + f.thumbnails.length,0);
+}
+
+function switchTab(tab) {
+  const isVault = tab === "vault";
+  $("#vaultView").hidden = !isVault;
+  $("#matrixView").hidden = isVault;
+  $("#tabVaultBtn").classList.toggle("active", isVault);
+  $("#tabMatrixBtn").classList.toggle("active", !isVault);
+  $("#tabVaultBtn").setAttribute("aria-selected", String(isVault));
+  $("#tabMatrixBtn").setAttribute("aria-selected", String(!isVault));
+}
+
+function setFilter(filter) {
+  activeFilter = filter;
+  $$(".filter-btn").forEach(button => button.classList.toggle("active", button.dataset.filter === filter));
+  renderVault();
+}
+
+function jumpToFilm(filmId) {
+  switchTab("vault");
+  setFilter("all");
+  $("#searchInput").value = "";
+  renderVault();
+  const card = document.getElementById("card-" + filmDomId(filmId));
+  if (card) card.scrollIntoView({behavior: "smooth", block: "start"});
+}
+
+function downloadFile(filename, contents, mime) {
+  const blob = new Blob([contents], {type: mime});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+function exportJSON() {
+  const progress = SILA_FILMS.filter(f => isProduced(f.filmId)).map(f => f.filmId);
+  const backup = {
+    title: "SILA CINEMA — Master Production Vault",
+    exportedAt: new Date().toISOString(),
+    producedFilms: progress,
+    films: SILA_FILMS
+  };
+  downloadFile("SILA_CINEMA_Production_Vault_Backup.json", JSON.stringify(backup, null, 2), "application/json");
+  showToast("Downloaded complete JSON vault backup");
+}
+
+function exportMarkdown() {
+  let md = `# SILA CINEMA (by SILA PRODUCTIONS) — 10-FILM VIDIQ MAX PRODUCTION VAULT\n\n`;
+  md += `## RELEASE STRATEGY\n${SILA_FILMS.map(f => `${f.releaseOrder}. ${f.filmId} — ${f.codeName} (${f.vidiqScoreRW} RW / ${f.vidiqScoreEN} EN)`).join("\n")}\n\n`;
+  SILA_FILMS.forEach(f => {
+    md += `---\n\n## RELEASE #${f.releaseOrder} (${f.filmId}): ${f.codeName}\n`;
+    md += `- **vidIQ MAX:** ${f.vidiqScoreRW} RW / ${f.vidiqScoreEN} EN\n- **Runtime:** ${f.runtime}\n- **Status:** ${f.conceptStatus}\n- **Outlier Benchmark:** ${f.outlierRef}\n- **Less Talk Rule:** ${f.lessTalkRule}\n\n`;
+    md += `### Official Titles\n- **RW:** ${f.rwTitle}\n- **EN:** ${f.enTitle}\n- **FR:** ${f.frTitle}\n\n`;
+    md += `### English Synopsis\n${f.synopsisEN}\n\n### Kinyarwanda Synopsis\n${f.synopsisRW}\n\n`;
+    md += `### Principal Characters\n${f.characters.map(c => `- **${c.id} — ${c.name}:** ${c.dna}`).join("\n")}\n\n`;
+    md += `### Five Controlled Visual Zones\n${f.zones.map(z => `- ${z}`).join("\n")}\n\n`;
+    md += `### Four-Act Story\n${Object.values(f.acts).map(a => `- ${a}`).join("\n")}\n\n`;
+    md += `### Chapters & Mid-Rolls\n${f.chapters.map(c => `- ${c}`).join("\n")}\n\n`;
+    md += `### Thumbnail Briefs\n${f.thumbnails.map(t => `- ${t}`).join("\n")}\n\n`;
+    md += `### Bilingual Pinned Comment\n${f.pinnedComment}\n\n### vidIQ MAX Tags\n\`${f.tags}\`\n\n### Hashtags\n${f.hashtags}\n\n`;
+  });
+  md += `\n## PRODUCTION PROGRESS\n${SILA_FILMS.map(f => `- [${isProduced(f.filmId) ? "x" : " "}] ${f.filmId} — ${f.codeName}`).join("\n")}\n`;
+  downloadFile("SILA_CINEMA_Production_Vault_Backup.md", md, "text/markdown");
+  showToast("Downloaded complete Markdown vault backup");
+}
+
+document.addEventListener("click", event => {
+  const copyButton = event.target.closest("[data-copy-field]");
+  if (copyButton) {
+    copyField(copyButton.dataset.film, copyButton.dataset.copyField, copyButton.textContent.trim());
+    return;
+  }
+
+  const action = event.target.closest("[data-action]");
+  if (action) {
+    const filmId = action.dataset.film;
+    if (action.dataset.action === "toggle-produced") {
+      setProduced(filmId, !isProduced(filmId));
+      renderVault();
+    } else if (action.dataset.action === "toggle-details") {
+      const panel = document.getElementById("details-" + filmDomId(filmId));
+      const willOpen = panel.hidden;
+      panel.hidden = !willOpen;
+      action.setAttribute("aria-expanded", String(willOpen));
+      action.textContent = willOpen ? "− Close film file" : "＋ Open film file";
+    }
+    return;
+  }
+
+  const jump = event.target.closest("[data-jump]");
+  if (jump) { jumpToFilm(jump.dataset.jump); return; }
+
+  const tab = event.target.closest("[data-tab]");
+  if (tab) { switchTab(tab.dataset.tab); return; }
+
+  const tabSwitch = event.target.closest("[data-tab-switch]");
+  if (tabSwitch) {
+    switchTab(tabSwitch.dataset.tabSwitch);
+    $("#workspace-toolbar")?.scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
+
+  const filter = event.target.closest("[data-filter]");
+  if (filter) setFilter(filter.dataset.filter);
+
+  const scroll = event.target.closest("[data-scroll]");
+  if (scroll) document.querySelector(scroll.dataset.scroll)?.scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+$("#searchInput").addEventListener("input", renderVault);
+$("#exportJsonBtn").addEventListener("click", exportJSON);
+$("#exportMdBtn").addEventListener("click", exportMarkdown);
+
+renderSequenceNav();
+updateHeroStats();
+renderVault();
+  </script>
+</body>
+</html>
