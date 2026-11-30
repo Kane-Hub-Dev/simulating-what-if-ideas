@@ -108,6 +108,9 @@
     .brand-section.prompts .brand-tag .mini { background: var(--gold); box-shadow: 0 0 12px var(--gold); }
     .brand-section.sila .section-kicker { color: #6373ff; }
     .brand-section.sila .brand-tag .mini { background: #6373ff; box-shadow: 0 0 12px #6373ff; }
+    .brand-section.sila-prompts .section-kicker { color: #46d8ee; }
+    .brand-section.sila-prompts .brand-tag .mini { background: #46d8ee; box-shadow: 0 0 12px #46d8ee; }
+    .page-card.sila-prompts { --accent: #46d8ee; }
     .cards { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 17px; margin-bottom: 35px; }
     .page-card {
       --accent: var(--cyan); position: relative; min-height: 230px; display: flex; flex-direction: column; overflow: hidden;
@@ -179,7 +182,7 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow"><span class="live-dot"></span> Workspace directory · Main hub</p>
-          <h1 id="hero-title">One studio.<span>Seven destinations.</span></h1>
+          <h1 id="hero-title">One studio.<span>Eight destinations.</span></h1>
           <div class="hero-rule"></div>
           <p class="hero-description">Your creative workspaces, organized in one place. Jump straight into ideas, master prompts, and production resources with a single click.</p>
           <div class="hero-meta">
@@ -187,7 +190,7 @@
             <span class="meta-pill">KERNFILES</span>
             <span class="meta-pill">SIKE CINEMA</span>
             <span class="meta-pill">SIKE PROMPTS</span>
-            <span class="meta-pill">7 Live Pages</span>
+            <span class="meta-pill">8 Live Pages</span>
           </div>
         </div>
         <div class="hero-art" aria-hidden="true">
@@ -326,12 +329,36 @@
           </article>
         </div>
       </section>
+
+      <div class="divider-glow" aria-hidden="true"></div>
+
+      <section class="brand-section sila-prompts" aria-labelledby="sila-prompts-title">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">06 / SILA PROMPTS</p>
+            <h2 id="sila-prompts-title">SILA CINEMA PROMPTS</h2>
+            <p class="section-sub">The seven-prompt SILA CINEMA production book, covering scripting, visual production, and YouTube packaging.</p>
+          </div>
+          <span class="brand-tag"><span class="mini"></span> Explore SILA PROMPTS</span>
+        </div>
+        <div class="cards">
+          <article class="page-card sila-prompts">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 4h13l5 5v19H7z"/><path d="M20 4v6h5M11 15h10m-10 5h10m-10 5h6"/></svg></div>
+              <div><p class="card-label">Master prompt book · V3</p><h3>SILA CINEMA Prompt Book</h3></div>
+            </div>
+            <p class="card-copy">Access all seven complete SILA prompts: three scripting stages, three visual production stages, and the master YouTube packaging, SEO, and thumbnail engine.</p>
+            <div class="card-footer"><span class="card-status">7 prompts · 3 production workflows · Copy-ready</span><a class="open-btn" href="https://kane-hub-dev.github.io/simulating-what-if-ideas/sila-prompts/" target="_blank" rel="noopener">Open page <span class="arrow">↗</span></a></div>
+          </article>
+        </div>
+      </section>
+
     </main>
 
     <footer>
       <span class="footer-mark">SIKE STUDIO</span>
       <span>SIMULATING → KERNFILES → SIKE</span>
-      <span>One hub · Seven destinations</span>
+      <span>One hub · Eight destinations</span>
     </footer>
   </div>
 </body>
