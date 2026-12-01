@@ -254,6 +254,8 @@
     }
     .action-btn:hover { border-color: var(--cyan); background: rgba(97,229,255,.07); }
     .action-btn.open { border-color: rgba(112,127,255,.45); background: rgba(48,43,255,.13); }
+    .action-btn.pack { border-color: rgba(255,207,105,.48); color: #ffd779; background: rgba(255,190,70,.085); line-height: 1.4; }
+    .action-btn.pack:hover { border-color: #ffd779; color: #fff4d8; background: rgba(255,190,70,.15); }
     .action-btn.done { border-color: rgba(78,224,176,.42); color: var(--green); background: rgba(78,224,176,.075); }
     .film-details { padding: 0 21px 22px; }
     .film-details[hidden] { display: none; }
@@ -1226,6 +1228,94 @@ function buildFullDescription(f) {
   ].join("\n");
 }
 
+function buildFullProductionScriptPack(f) {
+  const characters = f.characters.map(c =>
+    "### " + c.id + " — " + c.name + "\n" + c.dna
+  ).join("\n\n");
+  const zones = f.zones.map(z => "- " + z).join("\n");
+  const acts = Object.entries(f.acts).map((entry, index) =>
+    "### ACT " + (index + 1) + "\n" + entry[1]
+  ).join("\n\n");
+  const chapters = f.chapters.map((chapter, index) =>
+    (index + 1) + ". " + chapter
+  ).join("\n");
+  const thumbnails = f.thumbnails.map((brief, index) =>
+    "### THUMBNAIL " + String.fromCharCode(65 + index) + "\n" + brief
+  ).join("\n\n");
+
+  return [
+    "# SIKE FILMS — FULL PRODUCTION SCRIPT PACK",
+    "## " + f.codeName,
+    "",
+    "**GitHub vault file suggestion:** " + f.filmId.toLowerCase().replace(/\\s+/g, "-") + "-" + f.codeName.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".md",
+    "**Film ID:** " + f.filmId,
+    "**Provisional release position:** " + f.releaseOrder + " of 10",
+    "**Official Kinyarwanda title:** " + f.rwTitle,
+    "**English secondary title:** " + f.enTitle,
+    "**French secondary title:** " + f.frTitle,
+    "**Runtime target:** " + f.runtime,
+    "**Primary spoken language:** Kinyarwanda",
+    "**Subtitle tracks:** English and Français",
+    "**Production format:** 4K · SIKE FILMS V7.0 Compact-Cinema",
+    "",
+    "> **Vault note:** This export combines the film concept and production information currently stored in the SIKE FILMS Ideas Vault. It includes the synopsis, four-act treatment and production assets; it is not a substitute for the completed screenplay generated and locked through Screenwriting Steps 1–3.",
+    "",
+    "## 1. RELEASE STATUS & RESEARCH CONTEXT",
+    f.conceptStatus,
+    "",
+    "**Source-reported planning scores (not live-verified):** " + f.vidiqScoreRW + " RW / " + f.vidiqScoreEN + " EN",
+    "**Research signal (verification varies):** " + f.outlierRef,
+    "",
+    "## 2. OFFICIAL TITLES",
+    "**Kinyarwanda (primary):** " + f.rwTitle,
+    "**English (secondary):** " + f.enTitle,
+    "**French (secondary):** " + f.frTitle,
+    "",
+    "## 3. STORY SYNOPSIS",
+    "### Incamake y’inkuru — Kinyarwanda (primary)",
+    f.synopsisRW,
+    "",
+    "### English synopsis — secondary",
+    f.synopsisEN,
+    "",
+    "## 4. PRINCIPAL CHARACTERS — VISUAL LOCK DNA",
+    characters,
+    "",
+    "## 5. CONTROLLED VISUAL ZONES",
+    zones,
+    "",
+    "## 6. KINYARWANDA DIALOGUE & AUDIO LOGIC",
+    f.lessTalkRule,
+    "",
+    "## 7. FOUR-ACT STORY BREAKDOWN",
+    acts,
+    "",
+    "## 8. EIGHT-CHAPTER STRUCTURE",
+    chapters,
+    "",
+    "**V7.0 timing rule:** Final chapter boundaries are calculated from the locked screenplay runtime. Planned mid-roll placements are at the starts of Chapters 3, 5 and 7. Actual ad serving is controlled separately in YouTube Studio.",
+    "",
+    "## 9. THUMBNAIL BRIEFS — A / B / C",
+    thumbnails,
+    "",
+    "## 10. READY-TO-PASTE YOUTUBE DESCRIPTION",
+    buildFullDescription(f),
+    "",
+    "## 11. PINNED COMMENT",
+    f.pinnedComment,
+    "",
+    "## 12. EXISTING METADATA TAGS — SECONDARY ENGLISH LAYER",
+    f.tags,
+    "",
+    "## 13. HASHTAGS",
+    f.hashtags,
+    "",
+    "---",
+    "**SIKE FILMS · BY SIKE FILMS**",
+    "**KINYARWANDA FIRST. GLOBAL ACCESS THROUGH SUBTITLES.**"
+  ].join("\n");
+}
+
 function resolveCopyValue(f, field) {
   switch (field) {
     case "rwTitle": return f.rwTitle;
@@ -1243,6 +1333,7 @@ function resolveCopyValue(f, field) {
     case "tags": return f.tags;
     case "hashtags": return f.hashtags;
     case "fullDescription": return buildFullDescription(f);
+    case "fullProductionPack": return buildFullProductionScriptPack(f);
     default: return "";
   }
 }
@@ -1414,6 +1505,7 @@ function renderVault() {
           </div>
           <div class="film-actions">
             <button class="action-btn open" type="button" data-action="toggle-details" data-film="${escapeHTML(f.filmId)}" aria-expanded="false" aria-controls="details-${id}">＋ Open film file</button>
+            <button class="action-btn pack" type="button" data-copy-field="fullProductionPack" data-film="${escapeHTML(f.filmId)}">▣ COPY FULL PRODUCTION SCRIPT PACK</button>
             <button class="action-btn ${done ? "done" : ""}" type="button" data-action="toggle-produced" data-film="${escapeHTML(f.filmId)}">${done ? "✓ Produced & locked" : "Mark as produced"}</button>
           </div>
         </div>
