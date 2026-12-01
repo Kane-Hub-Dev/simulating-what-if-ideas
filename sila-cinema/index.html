@@ -1202,7 +1202,28 @@ async function copyText(text, label) {
 }
 
 function buildFullDescription(f) {
-  return `${f.rwTitle}\n${f.enTitle}\n\n🌍 ENGLISH SYNOPSIS:\n${f.synopsisEN}\n\n🇷🇼 INCAMAKE Y'INKURU (KINYARWANDA):\n${f.synopsisRW}\n\n⏱️ CHAPTERS / IBICE BYA FILIME:\n${f.chapters.join("\n")}\n\n🎬 STUDIO CREDITS:\n• Studio: SIKE FILMS (by SIKE FILMS)\n• Audio Track: Kinyarwanda Sparse Survival Dialogue ("Less Talk") + Full 4K Surround Foley\n• Subtitles [CC]: English, Français, Kinyarwanda\n\n${f.hashtags}`;
+  return [
+    f.rwTitle,
+    "",
+    "🇷🇼 INCAMAKE Y'INKURU (KINYARWANDA):",
+    f.synopsisRW,
+    "",
+    "🌍 ENGLISH SECONDARY TITLE: " + f.enTitle,
+    "",
+    "🌍 ENGLISH SYNOPSIS (SECONDARY):",
+    f.synopsisEN,
+    "",
+    "⏱️ CHAPTERS / IBICE BYA FILIME:",
+    f.chapters.join("\n"),
+    "",
+    "🎬 STUDIO CREDITS:",
+    "• Studio: SIKE FILMS (by SIKE FILMS)",
+    "• Original spoken language: Kinyarwanda (primary dialogue and storytelling).",
+    "• Subtitle tracks [CC]: English, Français.",
+    "• Picture target: 4K · V7.0 Compact-Cinema · 15–20 minutes.",
+    "",
+    f.hashtags
+  ].join("\n");
 }
 
 function resolveCopyValue(f, field) {
@@ -1238,23 +1259,23 @@ function renderSequenceNav() {
     ${index ? '<span class="seq-arrow" aria-hidden="true">→</span>' : ""}
     <button class="seq-btn" type="button" data-jump="${escapeHTML(f.filmId)}" aria-label="Jump to release ${f.releaseOrder}, ${escapeHTML(f.codeName)}">
       <b>${String(f.releaseOrder).padStart(2,"0")}</b>
-      <span>${escapeHTML(f.filmId)} · ${f.vidiqScoreEN}/100</span>
+      <span>${escapeHTML(f.filmId)} · source snapshot ${f.vidiqScoreEN}/100 EN</span>
     </button>
   `).join("");
 }
 
 function renderFilmDetails(f) {
   const titles = [
-    ["🇷🇼 Default bilingual title", "rwTitle", f.rwTitle, f.vidiqScoreRW],
-    ["🇬🇧 English title", "enTitle", f.enTitle, f.vidiqScoreEN],
-    ["🇫🇷 French title", "frTitle", f.frTitle, null]
+    ["🇷🇼 Official Kinyarwanda title", "rwTitle", f.rwTitle, null],
+    ["🇬🇧 English secondary title", "enTitle", f.enTitle, null],
+    ["🇫🇷 French secondary title", "frTitle", f.frTitle, null]
   ];
   return `
     <div class="film-details" id="details-${filmDomId(f.filmId)}" hidden>
       <div class="details-rule"></div>
 
       <section class="detail-section">
-        <div class="detail-title"><h4>01 · Official vidIQ MAX titles</h4></div>
+        <div class="detail-title"><h4>01 · Official titles · Kinyarwanda first</h4></div>
         <div class="title-grid">
           ${titles.map(([label,field,value,score]) => `
             <div class="title-item">
@@ -1290,7 +1311,7 @@ function renderFilmDetails(f) {
             ${f.zones.map(z => `<div class="content-item"><p>${escapeHTML(z)}</p></div>`).join("")}
           </div>
           <div class="content-item less-talk" style="margin-top:9px;">
-            <div class="detail-title"><h4>04 · Less Talk survival rule</h4><button class="copy-btn" type="button" data-copy-field="lessTalkRule" data-film="${escapeHTML(f.filmId)}">Copy rule</button></div>
+            <div class="detail-title"><h4>04 · Kinyarwanda dialogue logic</h4><button class="copy-btn" type="button" data-copy-field="lessTalkRule" data-film="${escapeHTML(f.filmId)}">Copy rule</button></div>
             <p>${escapeHTML(f.lessTalkRule)}</p>
           </div>
         </section>
@@ -1314,18 +1335,18 @@ function renderFilmDetails(f) {
         <div class="detail-title"><h4>06 · Ready-to-paste YouTube description</h4><button class="copy-btn" type="button" data-copy-field="fullDescription" data-film="${escapeHTML(f.filmId)}">Copy full description</button></div>
         <div class="synopsis-grid">
           <div class="content-item">
-            <span class="item-label">English synopsis</span>
-            <p>${escapeHTML(f.synopsisEN)}</p>
-            <div class="copy-row"><button class="copy-btn" type="button" data-copy-field="synopsisEN" data-film="${escapeHTML(f.filmId)}">Copy English</button></div>
-          </div>
-          <div class="content-item">
-            <span class="item-label">🇷🇼 Incamake y'inkuru · Kinyarwanda</span>
+            <span class="item-label">🇷🇼 Incamake y’inkuru · Kinyarwanda (primary)</span>
             <p>${escapeHTML(f.synopsisRW)}</p>
             <div class="copy-row"><button class="copy-btn" type="button" data-copy-field="synopsisRW" data-film="${escapeHTML(f.filmId)}">Copy Kinyarwanda</button></div>
           </div>
+          <div class="content-item">
+            <span class="item-label">🌍 English synopsis · secondary</span>
+            <p>${escapeHTML(f.synopsisEN)}</p>
+            <div class="copy-row"><button class="copy-btn" type="button" data-copy-field="synopsisEN" data-film="${escapeHTML(f.filmId)}">Copy English</button></div>
+          </div>
         </div>
-        <div class="detail-title" style="margin-top:15px;"><h4>07 · Eight chapters + six mid-roll slots</h4><button class="copy-btn" type="button" data-copy-field="chapters" data-film="${escapeHTML(f.filmId)}">Copy chapters</button></div>
-        <div class="chapter-list">${f.chapters.map(ch => `<div class="chapter-row">${escapeHTML(ch)}</div>`).join("")}</div>
+        <div class="detail-title" style="margin-top:15px;"><h4>07 · Eight chapters + three planned mid-roll placements</h4><button class="copy-btn" type="button" data-copy-field="chapters" data-film="${escapeHTML(f.filmId)}">Copy chapters</button></div>
+        <p class="section-sub">V7.0 timing: calculate chapter boundaries from the final locked runtime. Mid-roll placement markers are at the starts of Chapters 3, 5 and 7. Actual ad serving is controlled separately in YouTube Studio.</p><div class="chapter-list">${f.chapters.map(ch => `<div class="chapter-row">${escapeHTML(ch)}</div>`).join("")}</div>
         <pre class="description-box" style="margin-top:13px;">${escapeHTML(buildFullDescription(f))}</pre>
       </section>
 
@@ -1342,7 +1363,7 @@ function renderFilmDetails(f) {
           <div class="pin-box"><p>${escapeHTML(f.pinnedComment)}</p></div>
         </section>
         <section class="detail-section">
-          <div class="detail-title"><h4>Checked vidIQ MAX tag stack · ${f.tags.length} characters</h4><button class="copy-btn" type="button" data-copy-field="tags" data-film="${escapeHTML(f.filmId)}">Copy tags</button></div>
+          <div class="detail-title"><h4>Existing English metadata tags · secondary layer · ${f.tags.length} characters</h4><button class="copy-btn" type="button" data-copy-field="tags" data-film="${escapeHTML(f.filmId)}">Copy tags</button></div>
           <div class="tag-box">${escapeHTML(f.tags)}</div>
           <div class="detail-title" style="margin-top:14px;"><h4>Hashtags</h4><button class="copy-btn" type="button" data-copy-field="hashtags" data-film="${escapeHTML(f.filmId)}">Copy hashtags</button></div>
           <div class="tag-box">${escapeHTML(f.hashtags)}</div>
@@ -1382,14 +1403,14 @@ function renderVault() {
           <div class="film-overview">
             <div class="film-badges">
               <span class="badge badge-release">${escapeHTML(f.filmId)}</span>
-              <span class="badge badge-score">VIDIQ ${f.vidiqScoreRW} RW / ${f.vidiqScoreEN} EN</span>
+              <span class="badge badge-score">SOURCE ${f.vidiqScoreRW} RW / ${f.vidiqScoreEN} EN · NOT LIVE-VERIFIED</span>
               <span class="badge badge-runtime">${escapeHTML(f.runtime)}</span>
               ${done ? '<span class="badge badge-done">✓ Produced & locked</span>' : ""}
             </div>
             <h3 class="film-title">${escapeHTML(f.codeName)}</h3>
             <p class="film-code">${escapeHTML(f.conceptStatus)}</p>
-            <p class="film-excerpt">${escapeHTML(f.synopsisEN)}</p>
-            <div class="film-outlier"><b>OUTLIER MATCH · </b>${escapeHTML(f.outlierRef)}</div>
+            <p class="film-excerpt">🇷🇼 ${escapeHTML(f.synopsisRW)}</p>
+            <div class="film-outlier"><b>RESEARCH SIGNAL · STATUS VARIES · </b>${escapeHTML(f.outlierRef)}</div>
           </div>
           <div class="film-actions">
             <button class="action-btn open" type="button" data-action="toggle-details" data-film="${escapeHTML(f.filmId)}" aria-expanded="false" aria-controls="details-${id}">＋ Open film file</button>
@@ -1458,11 +1479,11 @@ function exportJSON() {
 }
 
 function exportMarkdown() {
-  let md = `# SIKE FILMS (by SIKE FILMS) — 10-FILM VIDIQ MAX PRODUCTION VAULT\n\n`;
-  md += `## RELEASE STRATEGY\n${SIKE_FILMS.map(f => `${f.releaseOrder}. ${f.filmId} — ${f.codeName} (${f.vidiqScoreRW} RW / ${f.vidiqScoreEN} EN)`).join("\n")}\n\n`;
+  let md = `# SIKE FILMS — Kinyarwanda-First V7.0 Compact-Cinema Production Vault\n\nPrimary spoken language: Kinyarwanda. Secondary subtitle tracks: English and Français. Runtime target: 15–20 minutes. Scores and research references are source-reported, not live-verified.\n\n`;
+  md += `## PROVISIONAL KINYARWANDA-FIRST RELEASE STRATEGY\n${SIKE_FILMS.map(f => `${f.releaseOrder}. ${f.filmId} — ${f.codeName} (source scores: ${f.vidiqScoreRW} RW / ${f.vidiqScoreEN} EN; not live-verified)`).join("\n")}\n\n`;
   SIKE_FILMS.forEach(f => {
     md += `---\n\n## RELEASE #${f.releaseOrder} (${f.filmId}): ${f.codeName}\n`;
-    md += `- **vidIQ MAX:** ${f.vidiqScoreRW} RW / ${f.vidiqScoreEN} EN\n- **Runtime:** ${f.runtime}\n- **Status:** ${f.conceptStatus}\n- **Outlier Benchmark:** ${f.outlierRef}\n- **Less Talk Rule:** ${f.lessTalkRule}\n\n`;
+    md += `- **Source-reported planning scores (not live-verified):** ${f.vidiqScoreRW} RW / ${f.vidiqScoreEN} EN\n- **Runtime target:** ${f.runtime}; final timecodes are locked from the V7 screenplay\n- **Status:** ${f.conceptStatus}\n- **Research signal (verification varies):** ${f.outlierRef}\n- **Kinyarwanda dialogue logic:** ${f.lessTalkRule}\n\n`;
     md += `### Official Titles\n- **RW:** ${f.rwTitle}\n- **EN:** ${f.enTitle}\n- **FR:** ${f.frTitle}\n\n`;
     md += `### English Synopsis\n${f.synopsisEN}\n\n### Kinyarwanda Synopsis\n${f.synopsisRW}\n\n`;
     md += `### Principal Characters\n${f.characters.map(c => `- **${c.id} — ${c.name}:** ${c.dna}`).join("\n")}\n\n`;
