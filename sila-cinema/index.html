@@ -569,7 +569,7 @@
 <th>Outlier Video Title</th>
 <th>Channel &amp; Subs</th>
 <th>Views &amp; Multiplier</th>
-<th>Matched SIKE FILMS Film</th>
+<th>SIKE FILMS relevance &amp; evidence note</th>
 </tr>
 </thead>
 <tbody>
@@ -1319,7 +1319,7 @@ function renderFilmDetails(f) {
 
       <section class="detail-section">
         <div class="detail-title">
-          <h4>05 · Four-act story breakdown · Kinyarwanda + English</h4>
+          <h4>05 · Four-act story breakdown · Kinyarwanda first, English secondary</h4>
           <button class="copy-btn" type="button" data-copy-field="allActs" data-film="${escapeHTML(f.filmId)}">Copy four acts</button>
         </div>
         <div class="acts-grid">
@@ -1359,7 +1359,7 @@ function renderFilmDetails(f) {
 
       <div class="two-col">
         <section class="detail-section">
-          <div class="detail-title"><h4>Bilingual pinned comment</h4><button class="copy-btn" type="button" data-copy-field="pinnedComment" data-film="${escapeHTML(f.filmId)}">Copy comment</button></div>
+          <div class="detail-title"><h4>Kinyarwanda-first pinned comment · English secondary</h4><button class="copy-btn" type="button" data-copy-field="pinnedComment" data-film="${escapeHTML(f.filmId)}">Copy comment</button></div>
           <div class="pin-box"><p>${escapeHTML(f.pinnedComment)}</p></div>
         </section>
         <section class="detail-section">
@@ -1491,7 +1491,7 @@ function exportMarkdown() {
     md += `### Four-Act Story\n${Object.values(f.acts).map(a => `- ${a}`).join("\n")}\n\n`;
     md += `### Chapters & Mid-Rolls\n${f.chapters.map(c => `- ${c}`).join("\n")}\n\n`;
     md += `### Thumbnail Briefs\n${f.thumbnails.map(t => `- ${t}`).join("\n")}\n\n`;
-    md += `### Bilingual Pinned Comment\n${f.pinnedComment}\n\n### vidIQ MAX Tags\n\`${f.tags}\`\n\n### Hashtags\n${f.hashtags}\n\n`;
+    md += `### Kinyarwanda-First Pinned Comment (English Secondary)\n${f.pinnedComment}\n\n### vidIQ MAX Tags\n\`${f.tags}\`\n\n### Hashtags\n${f.hashtags}\n\n`;
   });
   md += `\n## PRODUCTION PROGRESS\n${SIKE_FILMS.map(f => `- [${isProduced(f.filmId) ? "x" : " "}] ${f.filmId} — ${f.codeName}`).join("\n")}\n`;
   downloadFile("SIKE_FILMS_Production_Vault_Backup.md", md, "text/markdown");
