@@ -1247,7 +1247,7 @@ function buildFullProductionScriptPack(f) {
     "# SIKE FILMS — FULL PRODUCTION SCRIPT PACK",
     "## " + f.codeName,
     "",
-    "**GitHub vault file suggestion:** " + f.filmId.toLowerCase().replace(/\\s+/g, "-") + "-" + f.codeName.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".md",
+    "**GitHub vault file suggestion:** " + f.filmId.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + f.codeName.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".md",
     "**Film ID:** " + f.filmId,
     "**Provisional release position:** " + f.releaseOrder + " of 10",
     "**Official Kinyarwanda title:** " + f.rwTitle,
